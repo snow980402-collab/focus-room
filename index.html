@@ -781,7 +781,15 @@ $('musicFile').onchange=e=>{
  const file=e.target.files[0];if(!file)return;
 
  $('audio').src=URL.createObjectURL(file);
+if (new URLSearchParams(location.search).get('startFocus') === '1') {
 
+  setMode('focus');
+
+  start();
+
+  history.replaceState({}, '', location.pathname);
+
+}
  $('musicName').textContent='選択中：'+file.name;
 
 };
