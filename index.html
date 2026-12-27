@@ -1,0 +1,799 @@
+!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#101713">
+
+<title>Focus Room</title>
+
+<style>
+
+:root {
+
+  --bg:#101713; --panel:#19231d; --panel2:#202d25;
+
+  --green:#9acb9b; --bright:#b7e3ae; --text:#edf3e9;
+
+  --muted:#9aa99d; --line:#304238;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;background:var(--bg);color:var(--text);
+
+  font-family:system-ui,-apple-system,sans-serif;
+
+  min-height:100vh;
+
+}
+
+button,input{font:inherit}
+
+button{cursor:pointer}
+
+.app{max-width:1050px;margin:auto;padding:24px 20px 60px}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.logo{font-size:23px;font-weight:750;letter-spacing:1px}
+
+.logo span{color:var(--green)}
+
+.tag{color:var(--muted);font-size:12px}
+
+.hero{
+
+ margin:25px 0 22px;padding:28px;border-radius:22px;
+
+ background:linear-gradient(120deg,#25392c,#17251d);
+
+ border:1px solid var(--line);position:relative;overflow:hidden;
+
+}
+
+.hero:after{
+
+ content:"🌿";position:absolute;right:25px;top:12px;
+
+ font-size:90px;opacity:.23;
+
+}
+
+.hero h1{font-size:26px;margin:0 0 8px}
+
+.hero p{color:#c1d0c3;margin:0;font-size:14px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+
+.tab{
+
+ background:var(--panel);border:1px solid var(--line);
+
+ color:var(--muted);padding:10px 16px;border-radius:12px;
+
+}
+
+.tab.active{background:#314b38;color:var(--bright);border-color:#66896b}
+
+.page{display:none}.page.active{display:block}
+
+.card{
+
+ background:var(--panel);border:1px solid var(--line);
+
+ border-radius:20px;padding:22px;margin-bottom:16px;
+
+}
+
+.timer-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+
+.center{text-align:center}
+
+.phase{color:var(--green);font-weight:650;letter-spacing:2px}
+
+.clock{
+
+ font-size:clamp(65px,12vw,105px);font-weight:700;
+
+ letter-spacing:-4px;font-variant-numeric:tabular-nums;
+
+ margin:14px 0 5px;
+
+}
+
+.sub{color:var(--muted);font-size:13px}
+
+.progress{height:7px;background:#344239;border-radius:9px;margin:22px 0;overflow:hidden}
+
+.bar{height:100%;width:0;background:var(--bright);transition:width .4s}
+
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.btn{
+
+ border:1px solid var(--line);background:var(--panel2);
+
+ color:var(--text);padding:11px 17px;border-radius:12px;
+
+}
+
+.btn.primary{background:#8ebd91;color:#102016;border:0;font-weight:700}
+
+.btn:active{transform:scale(.98)}
+
+.btn.small{padding:7px 11px;font-size:13px}
+
+.modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+
+.mode{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+
+.mode.active{background:#314b38;color:var(--bright)}
+
+h2{font-size:19px;margin:0 0 17px}
+
+h3{font-size:15px;margin:0 0 12px}
+
+input[type=text],input[type=number]{
+
+ background:#101913;color:var(--text);border:1px solid var(--line);
+
+ border-radius:10px;padding:11px;width:100%;min-width:0;
+
+}
+
+input[type=file]{max-width:100%;color:var(--muted);font-size:12px}
+
+.formrow{display:flex;gap:8px;margin-bottom:12px}
+
+.formrow input{flex:1}
+
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+
+.task:last-child{border:0}
+
+.task label{flex:1;overflow-wrap:anywhere}
+
+.task.done label{text-decoration:line-through;color:var(--muted)}
+
+.task button{border:0;background:transparent;color:#aab9ab}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.stat{background:var(--panel2);padding:16px;border-radius:14px}
+
+.stat strong{display:block;font-size:26px;color:var(--bright)}
+
+.stat span{color:var(--muted);font-size:12px}
+
+.goalbar{height:9px;background:#35443a;border-radius:8px;overflow:hidden;margin:12px 0}
+
+.goalbar div{height:100%;background:var(--bright);width:0}
+
+.setting{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+
+.setting:last-child{border:0}
+
+.setting span{font-size:14px}
+
+.setting input[type=number]{width:75px}
+
+.muted{color:var(--muted);font-size:13px}
+
+footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
+
+@media(max-width:650px){
+
+ .app{padding:17px 13px 40px}
+
+ .timer-layout{grid-template-columns:1fr}
+
+ .hero{padding:22px}
+
+ .stats{grid-template-columns:repeat(3,1fr)}
+
+ .stat{padding:12px 8px}
+
+ .stat strong{font-size:21px}
+
+ .tab{padding:9px 12px;font-size:13px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+ <div class="logo">🌱 FOCUS <span>ROOM</span></div>
+
+ <div class="tag">YOUR QUIET STUDY SPACE</div>
+
+</header>
+
+<section class="hero">
+
+ <h1>Make today count.</h1>
+
+ <p>小さな集中の積み重ねが、大きな未来をつくる。</p>
+
+</section>
+
+<nav class="tabs">
+
+ <button class="tab active" data-page="timer">⏱ Timer</button>
+
+ <button class="tab" data-page="tasks">✓ Tasks</button>
+
+ <button class="tab" data-page="stats">📊 Stats</button>
+
+ <button class="tab" data-page="goals">🎯 Goals</button>
+
+ <button class="tab" data-page="sound">♫ Sound</button>
+
+</nav>
+
+<main>
+
+<section class="page active" id="timer">
+
+ <div class="timer-layout">
+
+  <div class="card center">
+
+   <div class="modes">
+
+    <button class="mode active" data-mode="warm">🎵 Music 5</button>
+
+    <button class="mode" data-mode="focus">Focus 25</button>
+
+    <button class="mode" data-mode="break">Break 5</button>
+
+   </div>
+
+   <p class="phase" id="phase">MUSIC TIME</p>
+
+   <div class="clock" id="clock">05:00</div>
+
+   <div class="sub" id="timerMessage">最初の5分。好きな音楽で気持ちを整えよう。</div>
+
+   <div class="progress"><div class="bar" id="bar"></div></div>
+
+   <div class="actions">
+
+    <button class="btn primary" id="start">▶ START</button>
+
+    <button class="btn" id="reset">↻ RESET</button>
+
+    <button class="btn" id="skip">NEXT →</button>
+
+   </div>
+
+   <p class="muted" style="margin-top:18px">Completed cycles: <strong id="cycles">0</strong></p>
+
+  </div>
+
+  <div class="card">
+
+   <h2>Today's focus 🌿</h2>
+
+   <div class="stats">
+
+    <div class="stat"><strong id="todayMinutes">0</strong><span>分</span></div>
+
+    <div class="stat"><strong id="todaySessions">0</strong><span>セッション</span></div>
+
+    <div class="stat"><strong id="taskCount">0</strong><span>残りタスク</span></div>
+
+   </div>
+
+   <div style="margin-top:24px">
+
+    <h3>Current task</h3>
+
+    <p id="currentTask" class="muted">タスクを追加して選択しよう。</p>
+
+   </div>
+
+   <div style="margin-top:24px">
+
+    <h3>Focus settings</h3>
+
+    <div class="setting"><span>音楽時間（分）</span><input id="warmSetting" type="number" min="1" max="30" value="5"></div>
+
+    <div class="setting"><span>集中時間（分）</span><input id="focusSetting" type="number" min="1" max="120" value="25"></div>
+
+    <div class="setting"><span>休憩時間（分）</span><input id="breakSetting" type="number" min="1" max="60" value="5"></div>
+
+    <button class="btn small" id="saveSettings" style="margin-top:12px">設定を保存</button>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section class="page" id="tasks">
+
+ <div class="card">
+
+  <h2>✓ My Tasks</h2>
+
+  <p class="muted">今日取り組むことを登録しよう。</p>
+
+  <div class="formrow">
+
+   <input type="text" id="taskInput" placeholder="例：青チャート 数学Ⅰ">
+
+   <button class="btn primary" id="addTask">追加</button>
+
+  </div>
+
+  <div id="taskList"></div>
+
+ </div>
+
+</section>
+
+<section class="page" id="stats">
+
+ <div class="card">
+
+  <h2>📊 Study Statistics</h2>
+
+  <div class="stats">
+
+   <div class="stat"><strong id="totalMinutes">0</strong><span>累計学習分</span></div>
+
+   <div class="stat"><strong id="totalSessions">0</strong><span>集中回数</span></div>
+
+   <div class="stat"><strong id="totalCycles">0</strong><span>完了サイクル</span></div>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h2>Today's progress</h2>
+
+  <p class="muted" id="dateLabel"></p>
+
+  <div class="goalbar"><div id="statsBar"></div></div>
+
+  <p class="muted" id="statsText">目標に向かって進もう。</p>
+
+ </div>
+
+ <div class="card">
+
+  <h2>Recent study history</h2>
+
+  <div id="history" class="muted">まだ記録がありません。</div>
+
+ </div>
+
+</section>
+
+<section class="page" id="goals">
+
+ <div class="card">
+
+  <h2>🎯 My Goals</h2>
+
+  <h3>Daily study goal (minutes)</h3>
+
+  <div class="formrow">
+
+   <input type="number" id="goalInput" min="1" max="1440" value="120">
+
+   <button class="btn primary" id="saveGoal">保存</button>
+
+  </div>
+
+  <h3>Today's achievement</h3>
+
+  <div class="goalbar"><div id="goalBar"></div></div>
+
+  <p id="goalText" class="muted"></p>
+
+ </div>
+
+ <div class="card">
+
+  <h2>🌱 A little reminder</h2>
+
+  <p>完璧でなくても大丈夫。今日できたことを、一つずつ積み重ねよう。</p>
+
+ </div>
+
+</section>
+
+<section class="page" id="sound">
+
+ <div class="card">
+
+  <h2>♫ Music Player</h2>
+
+  <p class="muted">自分の端末にある音楽ファイルを選んで再生できます。</p>
+
+  <input type="file" id="musicFile" accept="audio/*">
+
+  <p id="musicName" class="muted">音楽が選択されていません。</p>
+
+  <audio id="audio" controls style="width:100%;margin-top:12px"></audio>
+
+ </div>
+
+ <div class="card">
+
+  <h2>🔔 Timer Sound</h2>
+
+  <div class="setting">
+
+   <span>終了時の通知音</span>
+
+   <input type="checkbox" id="soundToggle" checked>
+
+  </div>
+
+  <div class="setting">
+
+   <span>終了時に音楽を止める</span>
+
+   <input type="checkbox" id="stopMusic" checked>
+
+  </div>
+
+  <p class="muted">タイマー終了時には通知音と画面表示でお知らせします。</p>
+
+ </div>
+
+</section>
+
+</main>
+
+<footer>FOCUS ROOM · GROW AT YOUR OWN PACE 🌿</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const defaults={warm:5,focus:25,break:5};
+
+let settings=JSON.parse(localStorage.getItem('frSettings')||'null')||defaults;
+
+let data=JSON.parse(localStorage.getItem('frData')||'null')||{
+
+ tasks:[],minutes:0,sessions:0,cycles:0,goal:120,history:[],day:''
+
+};
+
+let mode='warm',remaining=settings.warm*60,total=remaining;
+
+let running=false,interval=null,selectedTask=null;
+
+function today(){return new Date().toLocaleDateString('ja-JP')}
+
+function save(){
+
+ localStorage.setItem('frData',JSON.stringify(data));
+
+ localStorage.setItem('frSettings',JSON.stringify(settings));
+
+}
+
+function resetDay(){
+
+ if(data.day!==today()){
+
+  data.day=today();data.minutes=0;data.sessions=0;
+
+  save();
+
+ }
+
+}
+
+resetDay();
+
+function renderClock(){
+
+ let m=Math.floor(remaining/60),s=remaining%60;
+
+ $('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+
+ $('bar').style.width=(100*(1-remaining/total))+'%';
+
+}
+
+function setMode(next){
+
+ pause();
+
+ mode=next;
+
+ let mins=settings[mode];
+
+ remaining=mins*60;total=remaining;
+
+ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+
+ $('phase').textContent={warm:'MUSIC TIME',focus:'FOCUS TIME',break:'BREAK TIME'}[mode];
+
+ $('timerMessage').textContent={
+
+  warm:'最初の5分。好きな音楽で気持ちを整えよう。',
+
+  focus:'目の前の一つに集中しよう。',
+
+  break:'少し休んでリフレッシュしよう。'
+
+ }[mode];
+
+ renderClock();
+
+}
+
+function pause(){
+
+ running=false;clearInterval(interval);interval=null;
+
+ $('start').textContent='▶ START';
+
+}
+
+function start(){
+
+ if(running)return;
+
+ running=true;$('start').textContent='Ⅱ PAUSE';
+
+ interval=setInterval(()=>{
+
+  remaining--;
+
+  renderClock();
+
+  if(remaining<=0)finish();
+
+ },1000);
+
+}
+
+function beep(){
+
+ if(!$('soundToggle').checked)return;
+
+ try{
+
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+
+  [0,.25,.5].forEach((t,i)=>{
+
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+
+   osc.frequency.value=[660,880,660][i];
+
+   gain.gain.setValueAtTime(.12,ctx.currentTime+t);
+
+   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.18);
+
+   osc.connect(gain);gain.connect(ctx.destination);
+
+   osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+.2);
+
+  });
+
+ }catch(e){}
+
+}
+
+function finish(){
+
+ pause();
+
+ if(mode==='focus'){
+
+  data.minutes+=settings.focus;
+
+  data.sessions++;
+
+  data.history.unshift({date:today(),minutes:settings.focus});
+
+  data.history=data.history.slice(0,30);
+
+  setMode('break');
+
+  alert('集中時間終了！お疲れさま。休憩しましょう 🌿');
+
+ }else if(mode==='break'){
+
+  data.cycles++;
+
+  setMode('warm');
+
+  alert('休憩終了！次のサイクルを始めよう 🎵');
+
+ }else{
+
+  setMode('focus');
+
+  alert('音楽時間終了！ここから集中スタート！');
+
+ }
+
+ if($('stopMusic').checked)$('audio').pause();
+
+ beep();save();renderAll();
+
+}
+
+$('start').onclick=()=>running?pause():start();
+
+$('reset').onclick=()=>setMode(mode);
+
+$('skip').onclick=()=>setMode(mode==='warm'?'focus':mode==='focus'?'break':'warm');
+
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+$('saveSettings').onclick=()=>{
+
+ ['warm','focus','break'].forEach(k=>{
+
+  const el=$(k+'Setting');
+
+  settings[k]=Math.min(k==='focus'?120:k==='break'?60:30,Math.max(1,Number(el.value)||defaults[k]));
+
+  el.value=settings[k];
+
+ });
+
+ save();setMode(mode);
+
+};
+
+function renderTasks(){
+
+ $('taskList').innerHTML='';
+
+ data.tasks.forEach((task,i)=>{
+
+  const row=document.createElement('div');
+
+  row.className='task'+(task.done?' done':'');
+
+  const check=document.createElement('input');check.type='checkbox';check.checked=task.done;
+
+  check.onchange=()=>{task.done=check.checked;save();renderAll()};
+
+  const label=document.createElement('label');label.textContent=task.name;
+
+  label.onclick=()=>{selectedTask=i;renderAll()};
+
+  if(selectedTask===i)label.style.color='var(--bright)';
+
+  const del=document.createElement('button');del.textContent='✕';del.title='削除';
+
+  del.onclick=()=>{data.tasks.splice(i,1);if(selectedTask===i)selectedTask=null;save();renderAll()};
+
+  row.append(check,label,del);$('taskList').append(row);
+
+ });
+
+ $('taskCount').textContent=data.tasks.filter(t=>!t.done).length;
+
+ $('currentTask').textContent=data.tasks[selectedTask]?.name||'タスクを選択してください。';
+
+}
+
+$('addTask').onclick=()=>{
+
+ const name=$('taskInput').value.trim();if(!name)return;
+
+ data.tasks.push({name,done:false});selectedTask=data.tasks.length-1;
+
+ $('taskInput').value='';save();renderAll();
+
+};
+
+$('taskInput').onkeydown=e=>{if(e.key==='Enter')$('addTask').click()};
+
+$('saveGoal').onclick=()=>{
+
+ data.goal=Math.max(1,Math.min(1440,Number($('goalInput').value)||120));
+
+ save();renderAll();
+
+};
+
+function renderAll(){
+
+ const minutes=data.minutes;
+
+ $('todayMinutes').textContent=minutes;
+
+ $('todaySessions').textContent=data.sessions;
+
+ $('cycles').textContent=data.cycles;
+
+ $('totalMinutes').textContent=minutes;
+
+ $('totalSessions').textContent=data.sessions;
+
+ $('totalCycles').textContent=data.cycles;
+
+ $('goalInput').value=data.goal;
+
+ const percent=Math.min(100,minutes/data.goal*100);
+
+ $('goalBar').style.width=percent+'%';
+
+ $('statsBar').style.width=percent+'%';
+
+ $('goalText').textContent=minutes+' / '+data.goal+' 分（'+Math.round(percent)+'%）';
+
+ $('statsText').textContent='今日 '+minutes+' 分 / 目標 '+data.goal+' 分';
+
+ $('dateLabel').textContent=today();
+
+ $('history').innerHTML=data.history.length?
+
+ data.history.map(h=>`<div class="task"><span>${h.date}</span><span style="margin-left:auto">${h.minutes}分</span></div>`).join(''):
+
+ 'まだ記録がありません。';
+
+ renderTasks();
+
+}
+
+document.querySelectorAll('.tab').forEach(b=>{
+
+ b.onclick=()=>{
+
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
+
+ };
+
+});
+
+$('musicFile').onchange=e=>{
+
+ const file=e.target.files[0];if(!file)return;
+
+ $('audio').src=URL.createObjectURL(file);
+
+ $('musicName').textContent='選択中：'+file.name;
+
+};
+
+$('soundToggle').checked=true;
+
+['warm','focus','break'].forEach(k=>$(k+'Setting').value=settings[k]);
+
+renderAll();setMode('warm');
+
+</script>
+
+</body>
+
+</html>
