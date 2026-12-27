@@ -800,7 +800,9 @@ if (new URLSearchParams(location.search).get('startFocus') === '1') {
   start();
   history.replaceState({}, '', location.pathname);
 }
-</script>
+$('spotifyButton').onclick=()=>{
+  window.location.href='shortcuts://run-shortcut?name='+encodeURIComponent('ポモドーロ1');
+};</script>
 
 </body>
 
