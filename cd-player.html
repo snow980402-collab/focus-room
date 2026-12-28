@@ -27,7 +27,47 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:960px;margin:au
 .tracklist{margin-top:18px}.track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #4b4033;color:var(--cream);padding:13px 3px}.track .num{font:11px system-ui;color:var(--gold);width:22px}.track .meta{flex:1;min-width:0}.track strong{display:block;font-size:14px;font-weight:400}.track small{display:block;font:10px system-ui;color:var(--muted);margin-top:4px}.track.active strong{color:#e4c18a}.track:disabled{opacity:.45;cursor:default}
 .volume{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--muted);font:11px system-ui}.volume input{flex:1}
 .foot{text-align:center;font:10px system-ui;color:#8e8270;letter-spacing:.2em;margin-top:26px}.rain{color:var(--rain)}
-@media(max-width:700px){body{padding:18px 12px 36px}.hero{padding:32px 8px 22px}.layout{grid-template-columns:1fr}.deck{min-height:0;padding:22px}.disc-wrap{width:min(65vw,260px);margin:20px auto}.panel{padding:20px}.right{padding:22px}.top-note{font-size:9px}}
+/* One-screen listening room: large artwork, compact chrome */
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 14px}
+.shell{height:100%;max-width:1320px;display:flex;flex-direction:column}
+.top{flex:0 0 auto;padding:2px 4px 10px}
+.hero{flex:0 0 auto;padding:12px 8px 14px}
+.hero h1{font-size:clamp(24px,3.4vw,40px);margin:6px 0}
+.hero .eyebrow{font-size:9px}
+.hero .subtitle{font-size:11px}
+.rainline{margin:10px auto}
+.layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+.panel{padding:18px}
+.deck{min-height:0;justify-content:center;overflow:hidden}
+.deck-label{font-size:9px}
+.disc-wrap{width:min(58vh, min(52vw, 590px));margin:12px auto}
+.track-title{font-size:clamp(18px,2vw,24px);margin:5px 0 2px}
+.controls{margin:10px 0 8px;gap:20px}
+.play{width:48px;height:48px}
+.control{font-size:19px}
+.volume{margin-top:10px}
+.right{overflow:auto}
+.now{padding-bottom:12px;margin-bottom:12px}
+.upload{padding:12px}
+.tracklist{margin-top:10px}
+.track{padding:9px 3px}
+.foot{flex:0 0 auto;margin-top:8px;font-size:9px}
+@media(max-width:700px){
+ body{padding:8px 10px 10px}
+ .top{padding-bottom:7px}
+ .hero{padding:8px 4px 10px}
+ .hero h1{font-size:clamp(23px,6vw,32px)}
+ .hero .subtitle{font-size:10px}
+ .layout{grid-template-columns:1fr;gap:8px}
+ .deck{padding:12px;min-height:0}
+ .disc-wrap{width:min(53vh, min(76vw, 440px));margin:8px auto}
+ .right{display:none}
+ .controls{margin:8px 0 5px}
+ .volume{margin-top:7px}
+ .track-title{font-size:18px}
+ .status{font-size:9px}
+ .foot{margin-top:5px}
+}
 </style>
 </head>
 <body><main class="shell">
