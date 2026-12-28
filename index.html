@@ -539,26 +539,48 @@ function showPlant(plant){
 async function loadPlantPhoto(plant){
  const img=$('plantPhoto'),status=$('plantPhotoStatus'),credit=$('plantPhotoCredit');
  img.style.display='none';img.removeAttribute('src');credit.textContent='';
- status.textContent='実際の植物写真を探しています…';status.style.display='block';
+ status.textContent='実際の植物写真と観察記録を探しています…';status.style.display='block';
  try{
-  const query=plant.canonical||((plant.scientific||'').split('（')[0].trim().split(/\s+/).slice(0,2).join(' '));
+  const query=plant.canonical||((plant.scientific||'').split('（')[0].trim().split(/\\s+/).slice(0,2).join(' '));
   const url='https://api.inaturalist.org/v1/taxa?q='+encodeURIComponent(query)+'&rank=species&per_page=10&locale=ja';
   const response=await fetch(url);
-  if(!response.ok)throw new Error('photo search failed');
+  if(!response.ok)throw new Error('taxon search failed');
   const data=await response.json();
-  const results=data.results||[];
-  const normalized=query.toLowerCase().replace(/\s+/g,' ').trim();
-  const exact=results.find(t=>(t.name||'').toLowerCase()===normalized);
-  const taxon=exact||results.find(t=>t.default_photo && (t.name||'').toLowerCase()===normalized);
-  const photo=taxon&&taxon.default_photo;
-  if(!photo||!photo.medium_url)throw new Error('no matching photo');
+  const normalized=query.toLowerCase().replace(/\\s+/g,' ').trim();
+  const taxon=(data.results||[]).find(t=>(t.name||'').toLowerCase()===normalized);
+  if(!taxon)throw new Error('no exact taxon match');
+
+  let photo=null,observation=null;
+  try{
+   const obsResponse=await fetch('https://api.inaturalist.org/v1/observations?taxon_id='+taxon.id+'&photos=true&quality_grade=research&per_page=30&order=desc&order_by=observed_on');
+   if(obsResponse.ok){
+    const obsData=await obsResponse.json();
+    observation=(obsData.results||[]).find(o=>o.photos&&o.photos.length&&o.photos[0].url);
+    if(observation)photo=observation.photos[0];
+   }
+  }catch(obsError){}
+
+  if(!photo&&taxon.default_photo&&taxon.default_photo.medium_url)photo=taxon.default_photo;
+  if(!photo)throw new Error('no matching photo');
+
+  const photoUrl=(photo.medium_url||photo.url||'').replace('/square.','/medium.');
+  if(!photoUrl)throw new Error('photo URL missing');
   img.onload=()=>{img.style.display='block';status.style.display='none';};
   img.onerror=()=>{img.style.display='none';status.textContent='この植物の写真は現在表示できません。';};
-  img.src=photo.medium_url;
-  credit.textContent=photo.attribution||'写真提供：iNaturalist';
+  img.src=photoUrl;
+
+  const details=[];
+  if(observation&&observation.observed_on){
+   details.push('観察日：'+new Date(observation.observed_on+'T12:00:00').toLocaleDateString('ja-JP'));
+  }
+  if(observation&&observation.place_guess)details.push('観察場所：'+observation.place_guess);
+  if(!observation)details.push('撮影日・場所：公開情報なし');
+  if(photo.attribution)details.push('写真：'+photo.attribution);
+  details.push('出典：iNaturalist');
+  credit.textContent=details.join('　｜　');
  }catch(error){
-  status.textContent='この植物の写真は見つかりませんでした。別の植物の日にまた確認してね。';
-  credit.textContent='写真データ：iNaturalist';
+  status.textContent='この植物の写真・観察記録は見つかりませんでした。別の日にまた確認してね。';
+  credit.textContent='写真・観察データ：iNaturalist';
  }
 }
 async function renderPlantNote(){
