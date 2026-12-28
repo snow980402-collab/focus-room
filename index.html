@@ -198,7 +198,7 @@ footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
 .plant-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0 20px}
 .plant-facts div{background:#26372b;border:1px solid #3b5140;border-radius:12px;padding:11px}
 .plant-facts span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
-.plant-facts strong{font-size:12px;line-height:1.5}
+.plant-facts strong{font-size:12px;line-height:1.5}.plant-profile{background:#223127;border:1px solid #3b5140;border-radius:13px;padding:13px;margin:10px 0 18px}.plant-profile h3{margin:0 0 8px}.plant-profile p{margin:5px 0}
 .plant-card p{line-height:1.8;font-size:14px}
 .plant-observe{margin-top:14px;padding:14px;border-left:3px solid var(--green);background:#223127;border-radius:0 12px 12px 0;font-size:13px;line-height:1.8}
 @media(max-width:520px){.plant-facts{grid-template-columns:1fr}.plant-visual{height:100px}}
@@ -349,9 +349,10 @@ footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
    <p class="plant-lead" id="plantLead"></p>
    <div class="plant-facts">
     <div><span>学名</span><strong id="plantScientific"></strong></div>
-    <div><span>分類</span><strong id="plantFamily"></strong></div>
-    <div><span>特徴</span><strong id="plantFeature"></strong></div>
+    <div><span>科</span><strong id="plantFamily"></strong></div>
+    <div><span>属・分類</span><strong id="plantFeature"></strong></div>
    </div>
+   <div class="plant-profile"><h3>🌍 分布・生育情報</h3><p id="plantDistribution">分布情報を調べています…</p><p class="muted" id="plantHabitat"></p></div>
    <h3>🔍 ちょっとした豆知識</h3>
    <p id="plantTrivia"></p>
    <div class="plant-observe"><strong>今日の観察ポイント</strong><br><span id="plantObserve"></span></div>
@@ -532,10 +533,41 @@ function showPlant(plant){
  $('plantScientific').textContent=plant.scientific;
  $('plantFamily').textContent=plant.family;
  $('plantFeature').textContent=plant.feature;
+ $('plantDistribution').textContent=plant.distribution||'分布情報を確認中…';
+ $('plantHabitat').textContent=plant.habitat||'生育環境の情報は、種によって登録されていない場合があります。';
+ loadPlantProfile(plant);
  $('plantTrivia').textContent=plant.trivia;
  $('plantObserve').textContent=plant.observe;
  loadPlantPhoto(plant);
 }
+
+async function loadPlantProfile(plant){
+ const distribution=$('plantDistribution'),habitat=$('plantHabitat');
+ distribution.textContent='GBIFの分布データを確認しています…';
+ try{
+  let key=plant.gbifKey;
+  if(!key){
+   const matchResponse=await fetch('https://api.gbif.org/v1/species/match?kingdom=Plantae&name='+encodeURIComponent(plant.canonical||plant.scientific));
+   if(!matchResponse.ok)throw new Error('taxon match failed');
+   const match=await matchResponse.json();
+   key=match.usageKey;
+  }
+  if(!key)throw new Error('no taxon key');
+  const response=await fetch('https://api.gbif.org/v1/species/'+key+'/distributions');
+  if(!response.ok)throw new Error('distribution unavailable');
+  const data=await response.json();
+  const entries=(data.results||[]).filter(x=>x.locality||x.country);
+  const labels=[...new Set(entries.map(x=>x.locality||x.country).filter(Boolean))].slice(0,8);
+  distribution.textContent=labels.length?'分布登録：'+labels.join('・'):'分布情報はGBIFに登録されていません。';
+  const native=entries.filter(x=>/native/i.test(x.status||'')).map(x=>x.locality||x.country).filter(Boolean);
+  if(native.length)habitat.textContent='在来分布として登録：'+[...new Set(native)].slice(0,6).join('・');
+  else habitat.textContent='※ここに表示するのはGBIFの分布登録地です。自生地・外来分布を完全に区別できない場合があります。';
+ }catch(error){
+  distribution.textContent='分布情報は現在取得できません。';
+  habitat.textContent='分類や分布データが登録されていない植物もあります。';
+ }
+}
+
 async function loadPlantPhoto(plant){
  const img=$('plantPhoto'),status=$('plantPhotoStatus'),credit=$('plantPhotoCredit');
  img.style.display='none';img.removeAttribute('src');credit.textContent='';
