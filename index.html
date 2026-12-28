@@ -343,18 +343,18 @@ footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
  </div>
 
   <section class="card plant-card" aria-labelledby="plantTitle">
-   <div class="plant-kicker">🌿 TODAY'S BOTANICAL NOTE · 2026.12.28</div>
-   <h2 id="plantTitle">今日の植物：カナメモチ</h2>
-   <div class="plant-visual" role="img" aria-label="赤い新芽と緑の葉をイメージした植物のイラスト">🌱</div>
-   <p class="plant-lead">赤い新芽が、やがて緑色へ。季節の変化を楽しめる常緑樹。</p>
+   <div class="plant-kicker" id="plantDate">🌿 TODAY'S BOTANICAL NOTE</div>
+   <h2 id="plantTitle">今日の植物</h2>
+   <div class="plant-visual" id="plantEmoji" role="img" aria-label="植物のイラスト">🌱</div>
+   <p class="plant-lead" id="plantLead"></p>
    <div class="plant-facts">
-    <div><span>学名</span><strong><i>Photinia glabra</i></strong></div>
-    <div><span>分類</span><strong>バラ科・カナメモチ属</strong></div>
-    <div><span>特徴</span><strong>春の新芽が鮮やかな赤色</strong></div>
+    <div><span>学名</span><strong id="plantScientific"></strong></div>
+    <div><span>分類</span><strong id="plantFamily"></strong></div>
+    <div><span>特徴</span><strong id="plantFeature"></strong></div>
    </div>
    <h3>🔍 ちょっとした豆知識</h3>
-   <p>カナメモチの赤い新芽は、葉が成長するにつれて緑色に変化します。「カナメ」は、扇の骨をまとめる「要（かなめ）」に由来するとされます。</p>
-   <div class="plant-observe"><strong>今日の観察ポイント</strong><br>赤い新芽と緑色の古い葉を見比べてみよう。同じ木の中で、違う色の葉が共存しているよ。</div>
+   <p id="plantTrivia"></p>
+   <div class="plant-observe"><strong>今日の観察ポイント</strong><br><span id="plantObserve"></span></div>
   </section>
 
 
@@ -506,7 +506,41 @@ footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
 
 <script>
 
+
 const $=id=>document.getElementById(id);
+
+// 日付に合わせて、植物メモを毎日自動で切り替える
+const plantNotes = [
+ {name:'カナメモチ',emoji:'🌱',scientific:'Photinia glabra',family:'バラ科・カナメモチ属',feature:'春の新芽が赤く色づく',lead:'赤い新芽が、やがて緑色へ。季節の変化を楽しめる常緑樹。',trivia:'カナメモチの赤い新芽は、葉が成長するにつれて緑色に変化します。',observe:'赤い新芽と緑色の古い葉を見比べてみよう。'},
+ {name:'サクラ',emoji:'🌸',scientific:'Prunus × yedoensis（ソメイヨシノ）',family:'バラ科・サクラ属',feature:'春に淡い色の花を咲かせる',lead:'春を知らせる花として親しまれる落葉樹。',trivia:'ソメイヨシノは、葉が十分に開く前に花が咲くことが多い品種です。',observe:'花びらの形や、花が枝についている様子を観察しよう。'},
+ {name:'イチョウ',emoji:'🍃',scientific:'Ginkgo biloba',family:'イチョウ科・イチョウ属',feature:'扇形の葉と秋の黄葉',lead:'独特な形の葉をもつ、身近な落葉樹。',trivia:'イチョウは、現存する種が1種だけのイチョウ科の植物です。',observe:'葉の先が二つに分かれる形や葉脈を見てみよう。'},
+ {name:'ツバキ',emoji:'🌺',scientific:'Camellia japonica',family:'ツバキ科・ツバキ属',feature:'冬から春に花を咲かせる',lead:'つやのある葉と、はっきりした花が特徴。',trivia:'ツバキの葉は厚く、表面につやがあります。',observe:'葉の表面のつやと、葉の縁の形を観察しよう。'},
+ {name:'アジサイ',emoji:'💠',scientific:'Hydrangea macrophylla',family:'アジサイ科・アジサイ属',feature:'梅雨のころに花が目立つ',lead:'雨の季節を彩る、身近な落葉低木。',trivia:'花のように見える部分の多くは、装飾花と呼ばれる部分です。',observe:'花のように見える部分と、中心の小さな花を比べてみよう。'},
+ {name:'マツ',emoji:'🌲',scientific:'Pinus thunbergii（クロマツ）',family:'マツ科・マツ属',feature:'針のような葉をつける',lead:'一年を通して緑の葉を保つ針葉樹。',trivia:'クロマツの葉は、2本ずつ束になってつきます。',observe:'葉が何本ずつ束になっているか、そっと数えてみよう。'},
+ {name:'タンポポ',emoji:'🌼',scientific:'Taraxacum（タンポポ属）',family:'キク科・タンポポ属',feature:'黄色い頭花と綿毛',lead:'道ばたでも見つけられる、身近な草花。',trivia:'タンポポの黄色い花に見える部分は、小さな花が集まったものです。',observe:'花を近くで見て、小さな花の集まりになっているか観察しよう。'},
+ {name:'ドウダンツツジ',emoji:'🔔',scientific:'Enkianthus perulatus',family:'ツツジ科・ドウダンツツジ属',feature:'春の釣鐘形の花と秋の紅葉',lead:'小さな花と鮮やかな紅葉が楽しめる低木。',trivia:'花は小さな釣鐘のような形をしています。',observe:'花の形や、枝に並んで咲く様子を見てみよう。'},
+ {name:'ヒマワリ',emoji:'🌻',scientific:'Helianthus annuus',family:'キク科・ヒマワリ属',feature:'大きな頭花をつける',lead:'夏の景色でおなじみの一年草。',trivia:'大きな花のように見える部分には、多数の小さな花が集まっています。',observe:'中心部分に小さな花が集まっている様子を観察しよう。'},
+ {name:'モミジ',emoji:'🍁',scientific:'Acer palmatum',family:'ムクロジ科・カエデ属',feature:'手のひら状の葉と紅葉',lead:'季節によって葉の色が変化する落葉樹。',trivia:'モミジの葉は、種類や環境によって切れ込みの深さが異なります。',observe:'葉の切れ込みの数や形を観察してみよう。'},
+ {name:'シロツメクサ',emoji:'☘️',scientific:'Trifolium repens',family:'マメ科・シャジクソウ属',feature:'白い小花が球状に集まる',lead:'公園や草地で見つけやすい身近な植物。',trivia:'葉は通常3枚の小葉からなり、四つ葉が見つかることもあります。',observe:'葉がいくつの小葉でできているか見てみよう。'},
+ {name:'キンモクセイ',emoji:'🌼',scientific:'Osmanthus fragrans var. aurantiacus',family:'モクセイ科・モクセイ属',feature:'秋に小さな橙色の花と香り',lead:'秋の香りで気づくことの多い常緑樹。',trivia:'花は小さいですが、香りが遠くまで届くことがあります。',observe:'花の色や、葉の縁の細かなギザギザを観察しよう。'}
+];
+function renderPlantNote(){
+ const now = new Date();
+ const day = Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const plant = plantNotes[((day % plantNotes.length)+plantNotes.length)%plantNotes.length];
+ $('plantDate').textContent='🌿 TODAY\'S BOTANICAL NOTE · '+now.toLocaleDateString('ja-JP');
+ $('plantTitle').textContent='今日の植物：'+plant.name;
+ $('plantEmoji').textContent=plant.emoji;
+ $('plantEmoji').setAttribute('aria-label',plant.name+'のイラスト');
+ $('plantLead').textContent=plant.lead;
+ $('plantScientific').textContent=plant.scientific;
+ $('plantFamily').textContent=plant.family;
+ $('plantFeature').textContent=plant.feature;
+ $('plantTrivia').textContent=plant.trivia;
+ $('plantObserve').textContent=plant.observe;
+}
+renderPlantNote();
+
 
 const defaults={warm:5,focus:25,break:5};
 
