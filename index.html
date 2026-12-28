@@ -541,13 +541,13 @@ async function loadPlantPhoto(plant){
  img.style.display='none';img.removeAttribute('src');credit.textContent='';
  status.textContent='実際の植物写真を探しています…';status.style.display='block';
  try{
-  const query=plant.canonical||((plant.scientific||'').split('（')[0].trim().split(/\\s+/).slice(0,2).join(' '));
+  const query=plant.canonical||((plant.scientific||'').split('（')[0].trim().split(/\s+/).slice(0,2).join(' '));
   const url='https://api.inaturalist.org/v1/taxa?q='+encodeURIComponent(query)+'&rank=species&per_page=10&locale=ja';
   const response=await fetch(url);
   if(!response.ok)throw new Error('photo search failed');
   const data=await response.json();
   const results=data.results||[];
-  const normalized=query.toLowerCase().replace(/\\s+/g,' ').trim();
+  const normalized=query.toLowerCase().replace(/\s+/g,' ').trim();
   const exact=results.find(t=>(t.name||'').toLowerCase()===normalized);
   const taxon=exact||results.find(t=>t.default_photo && (t.name||'').toLowerCase()===normalized);
   const photo=taxon&&taxon.default_photo;
