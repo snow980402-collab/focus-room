@@ -68,6 +68,39 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
  .status{font-size:9px}
  .foot{margin-top:5px}
 }
+
+/* Landscape screens: keep the full player inside the visible viewport */
+@media (orientation:landscape) and (max-height:650px){
+ body{padding:6px 14px 7px}
+ .top{padding:0 4px 5px}
+ .hero{padding:5px 6px 6px}
+ .hero h1{font-size:clamp(20px,3.2vw,30px);margin:3px 0}
+ .hero .eyebrow{font-size:8px}
+ .hero .subtitle{font-size:9px}
+ .rainline{margin:5px auto}
+ .layout{grid-template-columns:minmax(0,1fr) 230px;gap:10px}
+ .panel{padding:10px 14px}
+ .deck-label{font-size:8px}
+ .disc-wrap{width:min(39vh,30vw,245px);margin:3px auto}
+ .track-title{font-size:clamp(14px,1.7vw,18px);margin:2px 0}
+ .artist{font-size:10px}
+ .controls{margin:5px 0 3px;gap:15px}
+ .play{width:40px;height:40px;font-size:18px}
+ .control{font-size:16px;padding:4px}
+ .volume{margin-top:4px}
+ .now{padding-bottom:7px;margin-bottom:7px}
+ .right h2{font-size:16px;margin:2px 0 8px}
+ .track{padding:6px 3px}
+ .track strong{font-size:12px}
+ .upload{padding:7px}
+ .foot{margin-top:4px;font-size:8px}
+}
+@media (orientation:landscape) and (max-height:650px) and (max-width:700px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .deck{padding:6px}
+ .disc-wrap{width:min(34vh,42vw,190px);margin:2px auto}
+ .right{display:none}
+}
 </style>
 </head>
 <body><main class="shell">
