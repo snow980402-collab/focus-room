@@ -355,6 +355,7 @@ footer{text-align:center;color:#748579;font-size:12px;margin-top:30px}
    <h3>🔍 ちょっとした豆知識</h3>
    <p id="plantTrivia"></p>
    <div class="plant-observe"><strong>今日の観察ポイント</strong><br><span id="plantObserve"></span></div>
+   <p class="muted" style="margin-top:12px">植物データ：<a href="https://www.gbif.org/" target="_blank" rel="noopener" style="color:var(--green)">GBIF</a>（世界の生物多様性データ）</p>
   </section>
 
 
@@ -524,13 +525,10 @@ const plantNotes = [
  {name:'シロツメクサ',emoji:'☘️',scientific:'Trifolium repens',family:'マメ科・シャジクソウ属',feature:'白い小花が球状に集まる',lead:'公園や草地で見つけやすい身近な植物。',trivia:'葉は通常3枚の小葉からなり、四つ葉が見つかることもあります。',observe:'葉がいくつの小葉でできているか見てみよう。'},
  {name:'キンモクセイ',emoji:'🌼',scientific:'Osmanthus fragrans var. aurantiacus',family:'モクセイ科・モクセイ属',feature:'秋に小さな橙色の花と香り',lead:'秋の香りで気づくことの多い常緑樹。',trivia:'花は小さいですが、香りが遠くまで届くことがあります。',observe:'花の色や、葉の縁の細かなギザギザを観察しよう。'}
 ];
-function renderPlantNote(){
- const now = new Date();
- const day = Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
- const plant = plantNotes[((day % plantNotes.length)+plantNotes.length)%plantNotes.length];
- $('plantDate').textContent='🌿 TODAY\'S BOTANICAL NOTE · '+now.toLocaleDateString('ja-JP');
+function showPlant(plant){
+ $('plantDate').textContent='🌿 TODAY\'S BOTANICAL NOTE · '+new Date().toLocaleDateString('ja-JP');
  $('plantTitle').textContent='今日の植物：'+plant.name;
- $('plantEmoji').textContent=plant.emoji;
+ $('plantEmoji').textContent=plant.emoji||'🌿';
  $('plantEmoji').setAttribute('aria-label',plant.name+'のイラスト');
  $('plantLead').textContent=plant.lead;
  $('plantScientific').textContent=plant.scientific;
@@ -539,7 +537,66 @@ function renderPlantNote(){
  $('plantTrivia').textContent=plant.trivia;
  $('plantObserve').textContent=plant.observe;
 }
-renderPlantNote();
+async function renderPlantNote(){
+ const now=new Date();
+ const dateKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ const cached=JSON.parse(localStorage.getItem('frPlantDaily')||'null');
+ if(cached && cached.date===dateKey && cached.plant){showPlant(cached.plant);return;}
+ $('plantTitle').textContent='今日の植物を探しています…';
+ $('plantLead').textContent='世界の植物データベースからランダムに選んでいます。';
+ try{
+  // GBIFの植物界（Plantae）に登録された受容済み種からランダムに1種を取得
+  const base='https://api.gbif.org/v1/species/search';
+  const first=await fetch(base+'?rank=SPECIES&status=ACCEPTED&highertaxon_key=6&limit=1&offset=0');
+  if(!first.ok)throw new Error('GBIF search failed');
+  const overview=await first.json();
+  if(!overview.count)throw new Error('No plant records');
+  // Species APIのページング上限に合わせ、先頭10万件の範囲からランダム抽出
+  const maxOffset=Math.min(overview.count-1,99999);
+  const offset=Math.floor(Math.random()*(maxOffset+1));
+  const page=await fetch(base+'?rank=SPECIES&status=ACCEPTED&highertaxon_key=6&limit=1&offset='+offset);
+  if(!page.ok)throw new Error('GBIF random lookup failed');
+  const result=await page.json();
+  const item=result.results && result.results[0];
+  if(!item)throw new Error('No plant result');
+  let detail={};
+  try{
+   const detailResponse=await fetch('https://api.gbif.org/v1/species/'+item.key+'?language=ja');
+   if(detailResponse.ok)detail=await detailResponse.json();
+  }catch(e){}
+  let common=detail.vernacularName||item.vernacularName||item.canonicalName||item.scientificName;
+  if(!detail.vernacularName){
+   try{
+    const namesResponse=await fetch('https://api.gbif.org/v1/species/'+item.key+'/vernacularNames');
+    if(namesResponse.ok){
+     const namesData=await namesResponse.json();
+     const names=namesData.results||[];
+     const japanese=names.find(n=>['JAPANESE','jpn','ja'].includes(n.language));
+     if(japanese)common=japanese.vernacularName;
+    }
+   }catch(e){}
+  }
+  const family=item.family||detail.family||'データ未登録';
+  const genus=item.genus||detail.genus||'データ未登録';
+  const plant={
+   name:common,
+   emoji:'🌿',
+   scientific:item.scientificName||item.canonicalName||'学名未登録',
+   family:family,
+   feature:'属：'+genus,
+   lead:'GBIFの世界規模の生物多様性データから、今日の一種をランダムに選びました。',
+   trivia:'この植物はGBIFの分類データベースに登録されています。学名や科・属の情報を手がかりに、植物の仲間を調べてみよう。',
+   observe:'名前や分類を手がかりに、葉・茎・花・実などの特徴を図鑑で調べてみよう。'
+  };
+  localStorage.setItem('frPlantDaily',JSON.stringify({date:dateKey,plant}));
+  showPlant(plant);
+ }catch(error){
+  const fallback=plantNotes[Math.floor(Math.random()*plantNotes.length)];
+  const plant={...fallback,lead:'植物データベースに接続できなかったため、登録済みの植物からランダムに選びました。'};
+  localStorage.setItem('frPlantDaily',JSON.stringify({date:dateKey,plant}));
+  showPlant(plant);
+ }
+}
 
 
 const defaults={warm:5,focus:25,break:5};
