@@ -914,6 +914,7 @@ $('soundToggle').checked=true;
 ['warm','focus','break'].forEach(k=>$(k+'Setting').value=settings[k]);
 
 renderAll();setMode('warm');
+renderPlantNote();
 if (new URLSearchParams(location.search).get('startFocus') === '1') {
   setMode('focus');
   start();
