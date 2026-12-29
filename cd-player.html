@@ -366,7 +366,7 @@ function setStatus(message){$('status').textContent=message}
 function updateTrackAvailability(){
  document.querySelectorAll('.track').forEach((el,i)=>{
   const mark=el.querySelector('.meta small');
-  if(mark) mark.textContent=tracks[i].sub+' · ORIGINAL MUSIC';
+  if(mark) mark.textContent=tracks[i].sub;
  });
 }
 function ensureAudio(){
