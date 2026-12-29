@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171512">
-<title>雨音とジャズ — KISSA NOCTURNE</title>
+<title>雨音 — KISSA NOCTURNE</title>
 <style>
 :root{--bg:#171512;--panel:#211e19;--panel2:#29251f;--gold:#c9a875;--cream:#eee4d2;--muted:#a79b89;--line:#514638;--rain:#9daeb4}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Yu Mincho",serif;background:radial-gradient(ellipse at 50% -15%,#514331 0,#27221b 36%,#171512 76%);padding:26px 16px 50px}
@@ -134,71 +134,18 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
  .right{display:none}
 }
 
-/* Pastel turntable inspired by the user's reference photo */
-.deck{background:linear-gradient(145deg,#f4e5e2 0%,#d9e9e5 52%,#e9c6c6 100%);border-color:#d5b6ae;color:#55443e}
-.deck:before{border-color:#fff9}
-.deck-label{color:#80665f;border-color:#b99b91}
-.turntable-stage{position:relative;width:min(100%,780px);height:clamp(245px,48vh,430px);margin:8px auto 12px;overflow:hidden;border-radius:15px;background:linear-gradient(135deg,#b9dfdc 0%,#d9e8e2 34%,#f2c9ca 72%,#e8aeb5 100%);box-shadow:inset 0 0 35px #fff8,0 12px 25px #6b514533}
-.album-sleeve{position:absolute;left:6%;top:50%;transform:translateY(-50%) rotate(-5deg);width:min(31%,245px);aspect-ratio:1;background:linear-gradient(145deg,#7fc4c5,#d7e8df 60%,#efc1bd);border:1px solid #f8eee0;box-shadow:5px 10px 18px #6e575544;overflow:hidden;color:#fff8e9}
-.sleeve-art{position:absolute;inset:0;background:linear-gradient(155deg,transparent 0 42%,#f5e6d0 42.5% 44%,transparent 44.5%),linear-gradient(25deg,transparent 0 55%,#e88e8c 55.5% 70%,transparent 70.5%),linear-gradient(145deg,#75b9bb,#c6dcd4 55%,#e8a9a9)}
-.sleeve-sun{position:absolute;width:32%;aspect-ratio:1;border-radius:50%;background:#f3d6b2;left:18%;top:18%;box-shadow:0 0 25px #fff8}
-.sleeve-hill{position:absolute;left:-10%;right:-10%;bottom:8%;height:42%;background:linear-gradient(155deg,#4c7372,#233f47);clip-path:polygon(0 55%,25% 10%,45% 48%,67% 0,100% 55%,100% 100%,0 100%)}
-.sleeve-line{position:absolute;left:0;right:0;bottom:0;height:18%;background:repeating-linear-gradient(0deg,#f5eee0 0 5px,#b85f62 5px 10px)}
-.sleeve-name{position:absolute;top:8%;left:8%;font:clamp(11px,1.5vw,17px) Georgia,serif;letter-spacing:.16em;text-shadow:0 1px 4px #31504c}
-.sleeve-name small{font:7px system-ui;letter-spacing:.22em}
-.sleeve-bottom{position:absolute;bottom:5%;left:6%;font:6px system-ui;letter-spacing:.12em;text-shadow:0 1px 3px #000}
-.disc-wrap{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-35%,-50%);width:min(48vh,43%,390px);max-width:55%;margin:0;padding:10px;background:radial-gradient(circle,#f8dedd 0 65%,#d9aeb0 66% 70%,#f7e9e3 71% 73%,#c58e91 74%);box-shadow:0 12px 28px #6e4c4d55}
-.disc{border:5px solid #f5e9e5;background:radial-gradient(circle at 50% 50%,#f5d4d2 0 13%,#c68f91 13.5% 14.5%,transparent 15%),repeating-radial-gradient(circle at center,#eabfc0 0 2px,#dba9ac 3px 4px,#f1d0ce 5px 7px);box-shadow:inset 0 0 0 2px #c68f91,0 8px 20px #81595b55}
-.disc:before{background:radial-gradient(ellipse at 50% 30%,#fff9 0 3%,transparent 45%),linear-gradient(115deg,transparent 0 43%,#fff7 47%,transparent 52%)}
-.disc:after{background:radial-gradient(circle,#b76f76 0 34%,#f0c7c4 36% 55%,#fff0e8 58% 62%,#bd8985 64% 100%);border-color:#f8e6e1;box-shadow:0 0 0 2px #fff8}
-.disc-title{top:40%;color:#fff8f2;font:8px system-ui;letter-spacing:.16em;text-shadow:0 1px 3px #895c5e;line-height:1.5}
-.disc-title small{font-size:5px;letter-spacing:.2em}
-.tonearm{position:absolute;z-index:4;right:7%;top:8%;width:17%;height:76%;pointer-events:none}
-.arm-base{position:absolute;right:3%;top:0;width:29px;height:29px;border-radius:50%;background:linear-gradient(145deg,#5a6262,#202b2c);border:4px solid #a9b2ae;box-shadow:0 3px 6px #0005}
-.arm-stick{position:absolute;right:14px;top:23px;width:7px;height:76%;border-radius:8px;background:linear-gradient(90deg,#6e7776,#d5d8d2 45%,#505a59);transform:rotate(12deg);transform-origin:top;box-shadow:2px 2px 4px #0005}
-.arm-head{position:absolute;right:1px;bottom:7%;width:19px;height:31px;border-radius:4px;background:linear-gradient(90deg,#343d3e,#aab0aa);transform:rotate(12deg);box-shadow:2px 3px 5px #0005}
-.deck .status{color:#6b5550;background:#f8eeea;border-color:#c9aaa2;box-shadow:inset 0 1px 5px #9d777733}
-.deck .track-title{color:#493b38;text-shadow:none}
-.deck .artist{color:#786561}
-.deck .controls{background:linear-gradient(180deg,#f7e6e1,#e6c8c5);border-color:#c7a49e;box-shadow:0 4px 10px #72545222}
-.deck .control{color:#5d4946}
-.deck .play{background:radial-gradient(circle at 35% 25%,#fff0e7,#c77e82 75%);border-color:#fff0e7;color:#fffaf4}
-.deck .progress{color:#725e59}
-.deck .progress input{accent-color:#b87579}
-@media (orientation:landscape) and (max-height:650px){
- .turntable-stage{height:min(46vh,350px);margin:2px auto 5px}
- .disc-wrap{width:min(48vh,43%,340px)}
- .deck .controls{margin:4px 0}
- .deck .play{width:48px;height:48px}
-}
-@media(max-width:700px){
- .turntable-stage{height:min(39vh,330px);margin:4px auto 7px}
- .album-sleeve{width:31%;left:4%}
- .disc-wrap{width:min(38vh,52%,280px);max-width:56%;left:48%;transform:translate(-25%,-50%)}
- .tonearm{right:4%;width:16%}
-}
-@media (orientation:landscape) and (max-height:650px) and (max-width:700px){
- .turntable-stage{height:min(48vh,255px)}
- .album-sleeve{width:min(25vh,24%);left:7%}
- .disc-wrap{width:min(42vh,42%,250px);left:49%;transform:translate(-27%,-50%)}
-}
-
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div class="brand">KISSA NOCTURNE</div><div class="top-note">JAZZ · COFFEE · RAIN</div></header>
-<section class="hero"><div class="eyebrow">A QUIET CORNER, A SOFT MELODY</div><h1>雨音とジャズ。</h1><div class="subtitle">雨の日の午後、時間を少しだけゆっくりに。</div><div class="rainline"></div><div class="subtitle rain">☂  静かな喫茶室へようこそ</div></section>
+<header class="top"><div class="brand">KISSA NOCTURNE</div><div class="top-note">COFFEE · RAIN</div></header>
+<section class="hero"><div class="eyebrow">A QUIET CORNER, A SOFT MELODY</div><h1>雨音。</h1><div class="subtitle">雨の日の午後、時間を少しだけゆっくりに。</div><div class="rainline"></div><div class="subtitle rain">☂  静かな喫茶室へようこそ</div></section>
 <div class="layout">
-<section class="panel deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="turntable-stage" aria-label="ピンクのレコードプレイヤー">
-<div class="album-sleeve"><div class="sleeve-art"><span class="sleeve-sun"></span><span class="sleeve-hill"></span><span class="sleeve-line"></span></div><div class="sleeve-name">NOCTURNE<br><small>JAZZ COLLECTION</small></div><div class="sleeve-bottom">SIDE A · RAINY AFTERNOON</div></div>
-<div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div>
-<div class="tonearm"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div>
-</div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日のジャズ</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
+<section class="panel deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
 <div class="controls"><button class="control" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="control" id="next" aria-label="次の曲">▶|</button></div>
 <div class="progress"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
 <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step=".01" value=".75"></div>
 </section>
-<aside class="panel right"><div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">雨の日のジャズ</div><div class="now-artist" id="sideArtist">YOUR PRIVATE JAZZ ROOM</div></div>
+<aside class="panel right"><div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">雨の日の音楽</div><div class="now-artist" id="sideArtist">YOUR PRIVATE LISTENING ROOM</div></div>
 <h2>レコード棚</h2><div class="now-label" style="margin-bottom:10px">SPOTIFY PLAYLIST</div>
 <div id="spotifyEmbed" style="width:100%;min-height:152px;border-radius:12px;overflow:hidden;background:#171512"></div>
 <p class="muted" style="font:11px system-ui;color:var(--muted);line-height:1.6;margin-top:12px">Spotifyのプレイヤーから曲を選んで再生できます。ログインや再生可否はSpotify側の設定に従います。</p>
