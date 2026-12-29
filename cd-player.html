@@ -399,15 +399,27 @@ function ensureAudio(){
 }
 function scheduleStep(){
  const tr=tracks[currentTrack],beat=60/tr.bpm,when=nextStepTime;
- const pos=step%16;
+ const pos=step%16,bar=Math.floor(step/16);
+ const chord=tr.chords[Math.floor(pos/4)%4];
+ // Warm bass notes mark the beginning and middle of each bar.
+ if(pos===0||pos===8) tone(midi(chord-24),when,1.25,'piano',.075);
+ // A soft three-note harmony changes with the chord progression.
  if(pos%4===0){
-  const chordIndex=Math.floor(pos/4);
-  const root=tr.chords[(chordIndex)%4];
-  [root-12,root+12,root+16,root+19].forEach((m,j)=>tone(midi(m),when,1.15,'piano',j===0?.035:.045));
+  [chord,chord+7,chord+12].forEach((m,j)=>tone(midi(m),when,.82,'piano',[.034,.027,.03][j]));
  }
- if(pos%2===0){
-  const m=tr.melody[(Math.floor(pos/2)+Math.floor(step/16)*2)%tr.melody.length];
-  tone(midi(m),when,.95,'bell',.042);
+ // A gently moving arpeggio fills the spaces between chord changes.
+ if(pos%4===2){
+  const arp=[chord+12,chord+16,chord+19,chord+16];
+  tone(midi(arp[(Math.floor(pos/2)+bar)%arp.length]),when,.42,'piano',.045);
+ }
+ // A 16-step original melodic phrase, with rests and varied note lengths.
+ const phrase=[0,1,2,3,4,3,2,1,0,2,4,5,4,3,2,1];
+ if(![3,7,11,15].includes(pos)){
+  const idx=(phrase[pos]+bar*2)%tr.melody.length;
+  const note=tr.melody[idx]+(bar%2===1&&pos>=8?12:0);
+  const length=[.34,.29,.38,.3,.48,.32,.4,.3][pos%8];
+  const accent=(pos===0||pos===8)?.072:.058;
+  tone(midi(note),when,length,'bell',accent);
  }
  nextStepTime+=beat/2;step++;
 }
