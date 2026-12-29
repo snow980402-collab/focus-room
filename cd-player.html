@@ -424,8 +424,18 @@ $('play').onclick=async()=>{
  $('disc').classList.toggle('playing',localDiscPlaying);
  $('deck').classList.toggle('playing',localDiscPlaying);
  $('play').textContent=localDiscPlaying?'Ⅱ':'▶';
- $('status').textContent=localDiscPlaying?'RAIN / PIANO / MUSIC BOX':'DISC STANDBY';
- if(localDiscPlaying)await startSequence();else stopSequence();
+ $('status').textContent=localDiscPlaying?'AUDIO STARTING…':'DISC STANDBY';
+ if(localDiscPlaying){
+  try{
+   await startSequence();
+   const testTime=audioCtx.currentTime+.06;
+   tone(midi(76),testTime,.7,'bell',.16);
+   $('status').textContent='RAIN / PIANO / MUSIC BOX · '+audioCtx.state.toUpperCase();
+  }catch(err){
+   $('status').textContent='AUDIO ERROR: '+(err&&err.message?err.message:String(err));
+   console.error(err);
+  }
+ }else stopSequence();
 };
 $('prev').onclick=()=>selectTrack(currentTrack-1);
 $('next').onclick=()=>selectTrack(currentTrack+1);
