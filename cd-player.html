@@ -195,13 +195,39 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
  .deck .artist{margin-bottom:0}
 }
 
+
+/* Each record sleeve gets its own artwork palette and composition */
+.sleeve-art{transition:background .45s ease,filter .45s ease}
+.sleeve-art.cover-0{background:linear-gradient(145deg,#75644a,#3d4a46 42%,#1b2727)}
+.sleeve-art.cover-1{background:linear-gradient(145deg,#253e55,#718b9a 48%,#d1b88b)}
+.sleeve-art.cover-1 .sleeve-sun{width:68%;right:16%;top:12%;background:radial-gradient(circle at 35% 30%,#f2dfb6,#b8a1a0 68%,#586b80)}
+.sleeve-art.cover-1 .sleeve-window{left:12%;top:52%;width:76%;height:24%;border-width:2px;background:linear-gradient(180deg,#24364d,#a7b5b8)}
+.sleeve-art.cover-2{background:linear-gradient(155deg,#172c38,#42616a 48%,#9aa9a0)}
+.sleeve-art.cover-2 .sleeve-sun{width:38%;right:13%;top:17%;background:radial-gradient(circle,#c5d2d0,#6b8a8d 70%,#273d48)}
+.sleeve-art.cover-2 .sleeve-window{left:8%;top:12%;width:84%;height:68%;border-color:#a9b8b0;background:repeating-linear-gradient(110deg,#294650 0 12px,#718b8a 13px 14px)}
+.sleeve-art.cover-3{background:linear-gradient(145deg,#251d32,#55415b 48%,#b17c62)}
+.sleeve-art.cover-3 .sleeve-sun{width:65%;right:4%;top:8%;background:radial-gradient(circle at 40% 40%,#d7a77b,#825a6b 70%,#34283e)}
+.sleeve-art.cover-3 .sleeve-window{left:12%;top:18%;width:45%;height:48%;border-color:#c19a82;background:linear-gradient(135deg,#3d2b48,#b27c68)}
+.sleeve-art.cover-4{background:linear-gradient(145deg,#4b291d,#a66d3e 48%,#d4b77e)}
+.sleeve-art.cover-4 .sleeve-sun{width:72%;right:12%;top:10%;background:radial-gradient(circle at 40% 35%,#f0d5a0,#b77b43 68%,#59351f)}
+.sleeve-art.cover-4 .sleeve-window{left:9%;top:48%;width:82%;height:25%;border-color:#d4b77e;background:linear-gradient(180deg,#543426,#9d6945)}
+.sleeve-art.cover-5{background:linear-gradient(145deg,#17242e,#344b5b 52%,#9b8065)}
+.sleeve-art.cover-5 .sleeve-sun{width:32%;right:13%;top:12%;background:radial-gradient(circle,#e2d1ae,#9a8d7d 70%,#344653)}
+.sleeve-art.cover-5 .sleeve-window{left:7%;top:12%;width:86%;height:68%;border-color:#b6a58a;background:linear-gradient(180deg,#1c2b3b,#526a78 55%,#b38b67)}
+.sleeve-art.cover-6{background:linear-gradient(145deg,#202b2b,#53605a 50%,#b1a17d)}
+.sleeve-art.cover-6 .sleeve-sun{width:58%;right:21%;top:18%;background:radial-gradient(circle at 40% 35%,#e4d5b5,#8e967e 70%,#38463e)}
+.sleeve-art.cover-6 .sleeve-window{left:18%;top:12%;width:64%;height:62%;border-color:#d4c29c;background:linear-gradient(145deg,#344b48,#8c9b89)}
+.sleeve-art.cover-7{background:linear-gradient(145deg,#2c1f1c,#654333 50%,#b38b58)}
+.sleeve-art.cover-7 .sleeve-sun{width:48%;right:12%;top:9%;background:radial-gradient(circle at 35% 30%,#f0d6a4,#bd8b50 70%,#543527)}
+.sleeve-art.cover-7 .sleeve-window{left:10%;top:17%;width:78%;height:56%;border-color:#c9a675;background:linear-gradient(180deg,#18242a,#3e514f 65%,#a36d43)}
+
 </style>
 </head>
 <body><main class="shell">
 <header class="top"><div class="brand">KISSA NOCTURNE</div><div class="top-note">COFFEE · RAIN</div></header>
 <section class="hero"><div class="eyebrow">A QUIET CORNER, A SOFT MELODY</div><h1>雨音。</h1><div class="subtitle">雨の日の午後、時間を少しだけゆっくりに。</div><div class="rainline"></div><div class="subtitle rain">☂  静かな喫茶室へようこそ</div></section>
 <div class="layout">
-<section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="record-layout"><div class="sleeve-art" aria-label="雨の日の喫茶店を描いたレコードジャケット"><div class="sleeve-sun"></div><div class="sleeve-window"></div><div class="sleeve-rain"></div><div class="sleeve-caption">KISSA<br><span>NOCTURNE</span></div><div class="sleeve-sub">雨の日の午後</div></div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
+<section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="record-layout"><div class="sleeve-art cover-0" id="sleeve" aria-label="曲ごとに変わるレコードジャケット"><div class="sleeve-sun"></div><div class="sleeve-window"></div><div class="sleeve-rain"></div><div class="sleeve-caption" id="sleeveCaption">Midnight<br>in Kyoto</div><div class="sleeve-sub" id="sleeveSub">静かな夜に漂うピアノ</div></div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
 <div class="controls"><button class="control" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="control" id="next" aria-label="次の曲">▶|</button></div>
 <div class="progress"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
 <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step=".01" value=".75"></div>
@@ -237,6 +263,10 @@ const tracks=[
 let currentTrack=0, localDiscPlaying=false;
 function selectTrack(index){
  currentTrack=(index+tracks.length)%tracks.length;
+ const sleeve=$('sleeve');
+ sleeve.className='sleeve-art cover-'+currentTrack;
+ $('sleeveCaption').innerHTML=tracks[currentTrack][0].replace(/ /g,'<br>');
+ $('sleeveSub').textContent=tracks[currentTrack][1];
  $('mainTitle').textContent=tracks[currentTrack][0];
  $('sideTitle').textContent=tracks[currentTrack][0];
  $('mainArtist').textContent=tracks[currentTrack][1];
