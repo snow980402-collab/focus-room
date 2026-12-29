@@ -17,7 +17,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:960px;margin:au
 .disc:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#fff8 0 2%,transparent 42%),linear-gradient(115deg,transparent 0 43%,#fff5 47%,transparent 52%);pointer-events:none;z-index:2}
 .disc:after{content:"";position:absolute;inset:43%;border-radius:50%;background:radial-gradient(circle,#6f4e20 0 34%,#c8a96d 36% 55%,#eee5d2 58% 62%,#9c7845 64% 100%);border:2px solid #d4c5a5;z-index:4;box-shadow:0 0 0 2px #f3eddf}
 .disc-art{position:absolute;inset:8%;width:84%;height:84%;z-index:1;opacity:.96}.disc-title{position:absolute;z-index:3;top:17%;left:50%;transform:translateX(-50%);font:9px system-ui;letter-spacing:.2em;color:#40382b;text-shadow:0 1px 0 #fff;text-align:center;white-space:nowrap}
-.disc.playing{animation:spin 3.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc{animation:spin 3.8s linear infinite;animation-play-state:paused}.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
 .disc-title{position:absolute;z-index:1;top:19%;left:50%;transform:translateX(-50%);font:9px system-ui;letter-spacing:.2em;color:#eee9d9;text-shadow:0 1px 3px #000;text-align:center;white-space:nowrap}
 .status{font:10px system-ui;letter-spacing:.2em;color:var(--gold)}.track-title{font-size:25px;font-weight:400;margin:9px 0 4px;text-align:center}.artist{font:12px system-ui;color:var(--muted);text-align:center}
 .controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:25px 0 18px}.control{background:transparent;border:0;color:var(--cream);font-size:22px;padding:8px}.play{width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(145deg,#d4b987,#96784e);color:#1b1813;font-size:22px;box-shadow:0 5px 20px #0006}
@@ -220,6 +220,27 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
 .sleeve-art.cover-7{background:linear-gradient(145deg,#2c1f1c,#654333 50%,#b38b58)}
 .sleeve-art.cover-7 .sleeve-sun{width:48%;right:12%;top:9%;background:radial-gradient(circle at 35% 30%,#f0d6a4,#bd8b50 70%,#543527)}
 .sleeve-art.cover-7 .sleeve-window{left:10%;top:17%;width:78%;height:56%;border-color:#c9a675;background:linear-gradient(180deg,#18242a,#3e514f 65%,#a36d43)}
+
+
+/* Richer multicolour sleeves and more room for the disc */
+.sleeve-art{opacity:.58}
+.sleeve-art.cover-0{background:radial-gradient(ellipse at 18% 18%,#a3b4a0 0 7%,transparent 34%),radial-gradient(ellipse at 82% 76%,#b97855 0 10%,transparent 35%),linear-gradient(135deg,#263b3c 0%,#526c65 24%,#8b7656 52%,#354c4a 76%,#172725 100%)}
+.sleeve-art.cover-1{background:radial-gradient(circle at 78% 20%,#e8d8b3 0 8%,transparent 28%),radial-gradient(ellipse at 15% 80%,#9e8a9f 0 9%,transparent 33%),linear-gradient(145deg,#273f5a,#547e91 30%,#a7a4a0 57%,#d0b98e 78%,#4d5e70)}
+.sleeve-art.cover-2{background:radial-gradient(ellipse at 80% 18%,#b8c6ad 0 8%,transparent 30%),radial-gradient(ellipse at 20% 85%,#527b7b 0 12%,transparent 36%),linear-gradient(145deg,#172c38,#315565 27%,#688a87 54%,#b0aa91 78%,#344a4b)}
+.sleeve-art.cover-3{background:radial-gradient(circle at 78% 20%,#e0a276 0 8%,transparent 30%),radial-gradient(ellipse at 18% 80%,#7d668b 0 10%,transparent 32%),linear-gradient(145deg,#251d32,#513b61 28%,#86566c 53%,#c08067 78%,#3a2b42)}
+.sleeve-art.cover-4{background:radial-gradient(circle at 78% 18%,#f2d8a1 0 9%,transparent 30%),radial-gradient(ellipse at 18% 82%,#b75e42 0 11%,transparent 34%),linear-gradient(145deg,#4b291d,#92502e 28%,#c17e45 53%,#dfbd7b 78%,#5c3928)}
+.sleeve-art.cover-5{background:radial-gradient(circle at 80% 18%,#d9c5a1 0 7%,transparent 30%),radial-gradient(ellipse at 20% 80%,#557f91 0 11%,transparent 35%),linear-gradient(145deg,#17242e,#2d485c 28%,#58788a 54%,#a18b75 78%,#293846)}
+.sleeve-art.cover-6{background:radial-gradient(circle at 78% 20%,#e6d6ad 0 8%,transparent 30%),radial-gradient(ellipse at 20% 82%,#8a9d85 0 12%,transparent 35%),linear-gradient(145deg,#202b2b,#3c5a50 28%,#718477 53%,#b9a77e 78%,#39483e)}
+.sleeve-art.cover-7{background:radial-gradient(circle at 78% 20%,#f0d6a4 0 8%,transparent 30%),radial-gradient(ellipse at 18% 82%,#b46e52 0 11%,transparent 34%),linear-gradient(145deg,#2c1f1c,#654333 28%,#986342 53%,#c49b65 78%,#4d3028)}
+.record-layout{grid-template-columns:minmax(90px,.5fr) minmax(0,1.5fr);gap:clamp(6px,1.2vw,18px)}
+.record-layout .disc-wrap{width:100%;max-width:560px}
+@media(max-width:700px){
+ .record-layout{grid-template-columns:minmax(70px,.5fr) minmax(0,1.5fr);gap:6px}
+}
+@media (min-width:701px) and (orientation:landscape) and (max-height:1100px){
+ .record-layout{grid-template-columns:minmax(90px,.48fr) minmax(0,1.52fr)}
+ .record-layout .disc-wrap{width:min(52vh,100%);max-width:560px}
+}
 
 </style>
 </head>
