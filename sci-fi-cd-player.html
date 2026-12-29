@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>PARALLAX — Interdimensional Audio Lab</title>
+<style>
+:root{--bg:#080b12;--ink:#e9f1ff;--muted:#8190a8;--blue:#4d8dff;--cyan:#72e5ff;--line:#26354c;--glass:rgba(13,22,38,.68);--glow:rgba(56,133,255,.25)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:Inter,"Avenir Next",system-ui,-apple-system,"Yu Gothic",sans-serif;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#162b4b 0%,#0b1425 34%,#080b12 76%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background:linear-gradient(115deg,transparent 0 48%,#75cfff12 49%,transparent 50%),repeating-linear-gradient(0deg,transparent 0 39px,#8bbfff0a 40px),repeating-linear-gradient(90deg,transparent 0 39px,#8bbfff0a 40px);mask-image:linear-gradient(transparent,#000 15% 85%,transparent)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,transparent 0 30%,#03060b99 100%)}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100dvh;max-width:1500px;margin:auto;padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #8bbfff25;padding:5px 2px 16px;gap:12px}
+.brand{font:600 12px ui-monospace,monospace;letter-spacing:.34em;color:#b9d9ff}.brand b{color:var(--cyan);font-weight:500}
+.header-right{font:10px ui-monospace,monospace;letter-spacing:.16em;color:#7489a8;text-align:right}
+.hero{text-align:center;padding:clamp(10px,2vh,24px) 0 12px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.38em;color:var(--cyan)}h1{font-size:clamp(23px,3vw,40px);font-weight:300;letter-spacing:.22em;margin:8px 0 5px}.subtitle{font-size:11px;letter-spacing:.14em;color:#8799b4}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:clamp(12px,2vw,26px);flex:1;min-height:0}
+.deck,.archive{position:relative;min-height:0;background:linear-gradient(145deg,rgba(19,34,57,.7),rgba(7,13,24,.72));border:1px solid #80b9ff24;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0006,inset 0 1px #d7ecff0c}
+.deck{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.corner{position:absolute;top:14px;left:16px;font:9px ui-monospace,monospace;letter-spacing:.2em;color:#7893b7}
+.corner:after{content:"";display:inline-block;width:38px;height:1px;background:var(--blue);vertical-align:middle;margin-left:10px;box-shadow:0 0 9px var(--blue)}
+.disc-stage{position:relative;width:min(55vh,43vw,570px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 4px}
+.orbit{position:absolute;inset:-5%;border:1px solid #4e9bff32;border-radius:50%;box-shadow:0 0 50px #287bff15,inset 0 0 50px #287bff0b}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #70dfff24;border-radius:50%;inset:8%;transform:rotate(28deg) scaleX(.82)}
+.orbit:after{inset:16%;transform:rotate(-36deg) scaleX(.9)}
+.orbit i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px 3px #56caff88;top:10%;left:22%}
+.disc{width:88%;height:88%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at center,transparent 0 10.5%,#d9f8ff 10.7% 11.1%,#152c4d 11.4% 13%,transparent 13.3%),repeating-radial-gradient(circle at center,#d9eaff0d 0 2px,#06101f 3px 5px,#9bd8ff18 6px 7px),conic-gradient(from 12deg,#10233d,#345e8c,#0b1628,#5a8fba,#0c1930,#254d77,#10233d);box-shadow:inset 0 0 0 1px #c8eaff55,0 0 40px #338bff35,0 24px 50px #0009;animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.playing{animation-play-state:running}
+.disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffffff09 0deg 1deg,transparent 1deg 8deg),radial-gradient(ellipse at 28% 18%,#fff8,transparent 26%),linear-gradient(122deg,transparent 35%,#c8f5ff3d 48%,transparent 58%);mix-blend-mode:screen}
+.disc:after{content:"";position:absolute;width:23%;aspect-ratio:1;border-radius:50%;left:38.5%;top:38.5%;background:radial-gradient(circle,#050b14 0 22%,#70dfff 24% 27%,#172f50 30% 55%,#a9eaff 57% 60%,#0b1425 62%);box-shadow:0 0 18px #65dfff66}
+.disc-label{position:absolute;inset:18%;border-radius:50%;display:grid;place-items:center;text-align:center;font:9px ui-monospace,monospace;letter-spacing:.25em;color:#c6e9ff;pointer-events:none;text-shadow:0 0 8px #6bcaff}
+.disc-label span{display:block;font-size:7px;color:#7fa6cf;margin-top:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;z-index:4;width:clamp(100px,17vw,205px);height:clamp(125px,22vw,245px);right:5%;top:3%;transform-origin:calc(100% - 17px) 17px;transform:rotate(-9deg);transition:transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none;filter:drop-shadow(2px 5px 6px #000b)}
+.deck.playing .arm{transform:rotate(27deg)}
+.pivot{position:absolute;right:0;top:0;width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e4f4ff,#47749b 48%,#0a1422 72%);border:2px solid #9bc9ed;box-shadow:0 0 16px #4c9fff66}
+.rod{position:absolute;right:15px;top:22px;width:7px;height:calc(100% - 35px);border-radius:8px;background:linear-gradient(90deg,#15283c,#d1eaff 48%,#4a6b89);transform:rotate(0deg);transform-origin:top}
+.needle{position:absolute;right:8px;bottom:0;width:22px;height:28px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#101c2c,#a4cbe8 50%,#243e5a);border:1px solid #9bc9ed}
+.needle:after{content:"";position:absolute;bottom:-7px;left:9px;width:3px;height:9px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.track-info{text-align:center;max-width:90%;z-index:2}.state{font:9px ui-monospace,monospace;letter-spacing:.25em;color:var(--cyan)}.track-title{font-size:clamp(16px,2vw,25px);font-weight:350;letter-spacing:.1em;margin:7px 0 3px}.track-sub{font-size:10px;color:#8499b8;letter-spacing:.12em}
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(15px,3vw,34px);margin:15px 0 10px;z-index:2}
+.ctrl{border:0;background:transparent;color:#a9c8e8;font-size:19px;padding:8px}.play{width:62px;height:62px;border-radius:50%;border:1px solid #a6eaff;background:radial-gradient(circle at 35% 25%,#b8f3ff,#398de0 58%,#102d58);color:#06101e;font-size:23px;box-shadow:0 0 0 5px #5bbdff14,0 0 28px #388fff66,inset 0 1px 4px #fff9}
+.timeline{display:flex;align-items:center;gap:10px;width:min(78%,540px);font:9px ui-monospace,monospace;color:#7f96b6;z-index:2}.timeline input{flex:1;min-width:0}
+input[type=range]{accent-color:#69d9ff}
+.volume{display:flex;align-items:center;gap:10px;margin-top:8px;font:9px ui-monospace,monospace;color:#8298b8;z-index:2}.volume input{width:100px}
+.archive{padding:20px;display:flex;flex-direction:column;overflow:hidden}.archive-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #84bfff25;padding-bottom:14px}.archive h2{font-size:14px;font-weight:400;letter-spacing:.2em;margin:0}.archive-head small{font:9px ui-monospace,monospace;color:#6f8bad}
+.now{padding:16px 0;border-bottom:1px solid #84bfff25}.mini{font:9px ui-monospace,monospace;letter-spacing:.2em;color:var(--cyan)}.now-title{font-size:16px;margin:7px 0 3px}.now-note{font-size:10px;color:#7f92ad}
+.list-label{font:9px ui-monospace,monospace;letter-spacing:.2em;color:#7894b6;margin:16px 0 7px}.tracks{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#31567b transparent}
+.track{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px 8px;border:0;border-bottom:1px solid #8bbfff16;background:transparent;color:#a9bad0}.track .n{font:9px ui-monospace,monospace;color:#5b86b5}.track .name{flex:1;min-width:0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track .time{font:9px ui-monospace,monospace;color:#657d9e}.track.active{background:linear-gradient(90deg,#398bff25,transparent);color:#e8f6ff;border-left:2px solid var(--cyan)}.track.active .n{color:var(--cyan)}
+.import{margin-top:auto;padding-top:14px}.import label{display:block;text-align:center;border:1px dashed #5a91c4;padding:12px 10px;color:#a8d8ff;font-size:10px;letter-spacing:.12em;cursor:pointer;background:#1a3b5b22}.import label:hover{background:#2c65952c}.import input{display:none}.hint{font-size:9px;color:#657e9e;line-height:1.6;margin:8px 0 0;text-align:center}
+footer{text-align:center;font:8px ui-monospace,monospace;letter-spacing:.25em;color:#4e6685;padding-top:12px}
+@media(max-width:760px){.app{padding:10px}.hero{padding:8px 0}.main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.archive{display:none}.disc-stage{width:min(43vh,75vw,440px)}.deck{padding:10px}.controls{margin:8px 0}.play{width:56px;height:56px}.timeline{width:88%}.volume{margin-top:4px}}
+@media(orientation:landscape) and (max-height:650px){.app{padding:7px 14px}.hero{padding:2px 0 5px}.hero h1{font-size:21px;margin:3px}.subtitle{display:none}.main{grid-template-columns:minmax(0,1fr) 255px;gap:10px}.archive{padding:12px}.disc-stage{width:min(54vh,38vw,390px);margin:-5px auto 0}.controls{margin:5px 0}.play{width:48px;height:48px}.track-title{font-size:16px;margin:3px}.volume{margin-top:2px}footer{padding-top:5px}}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}.arm{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand">PARALLAX <b>/</b> AUDIO LAB</div><div class="header-right">EXPERIMENTAL SOUND SYSTEM<br>DIMENSION 07 · ONLINE</div></header>
+<section class="hero"><div class="eyebrow">AN INTERDIMENSIONAL LISTENING EXPERIENCE</div><h1>異世界音響研究所</h1><div class="subtitle">境界の向こうから届く音を、ひとつのディスクに。</div></section>
+<div class="main">
+<section class="deck" id="deck">
+<div class="corner">OPTICAL DISC / 01</div>
+<div class="disc-stage"><div class="orbit"><i></i></div><div class="disc" id="disc"><div class="disc-label">PARALLAX<span>FIELD RECORDING · 07</span></div></div><div class="arm"><i class="pivot"></i><i class="rod"></i><i class="needle"></i></div></div>
+<div class="track-info"><div class="state" id="state">SYSTEM STANDBY</div><div class="track-title" id="title">音源を読み込んでください</div><div class="track-sub" id="sub">LOCAL ARCHIVE · NO SIGNAL</div></div>
+<div class="controls"><button class="ctrl" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="ctrl" id="next" aria-label="次の曲">▶|</button></div>
+<div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="total">0:00</span></div>
+<div class="volume">OUTPUT <input id="volume" type="range" min="0" max="1" step=".01" value=".75"><span id="volText">75%</span></div>
+</section>
+<aside class="archive"><div class="archive-head"><h2>音源アーカイブ</h2><small>LOCAL DATABASE</small></div><div class="now"><div class="mini">CURRENT SIGNAL</div><div class="now-title" id="sideTitle">待機中</div><div class="now-note" id="sideNote">音源を追加するとここに表示されます。</div></div><div class="list-label">TRACK INDEX / <span id="count">00</span></div><div class="tracks" id="tracks"><div class="hint">まだ音源がありません。</div></div><div class="import"><label for="files">＋ 音源ファイルを読み込む</label><input id="files" type="file" accept="audio/*" multiple><p class="hint">端末内の音声ファイルを選択できます。音源はこのブラウザ内で再生されます。</p></div></aside>
+</div>
+<footer>PARALLAX RESEARCH DIVISION — SOUND BEYOND THE KNOWN</footer>
+<audio id="audio" preload="metadata"></audio>
+</main>
+<script>
+const $=id=>document.getElementById(id),audio=$('audio');let items=[],index=-1,urls=[];
+const fmt=t=>{if(!Number.isFinite(t))return'0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function render(){ $('tracks').innerHTML='';$('count').textContent=String(items.length).padStart(2,'0');if(!items.length){$('tracks').innerHTML='<div class="hint">まだ音源がありません。</div>';return}items.forEach((f,i)=>{const b=document.createElement('button');b.className='track'+(i===index?' active':'');b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="name"></span><span class="time">AUDIO</span>';b.querySelector('.name').textContent=f.name.replace(/\.[^.]+$/,'');b.onclick=()=>load(i,true);$('tracks').appendChild(b)})}
+function load(i,autoplay){if(!items.length)return;index=(i+items.length)%items.length;audio.src=urls[index];$('title').textContent=items[index].name.replace(/\.[^.]+$/,'');$('sideTitle').textContent=$('title').textContent;$('sideNote').textContent='LOCAL AUDIO · '+String(index+1).padStart(2,'0');$('sub').textContent='LOCAL ARCHIVE / TRACK '+String(index+1).padStart(2,'0);$('seek').value=0;$('elapsed').textContent='0:00';$('total').textContent='0:00';render();if(autoplay)audio.play().catch(()=>{})}
+$('files').addEventListener('change',e=>{for(const f of e.target.files){if(f.type.startsWith('audio/')){items.push(f);urls.push(URL.createObjectURL(f))}}if(index<0&&items.length)load(0,false);else render();e.target.value=''});
+$('play').onclick=()=>{if(!items.length){$('state').textContent='NO AUDIO SOURCE';return}if(audio.paused)audio.play().catch(()=>{$('state').textContent='PLAYBACK UNAVAILABLE'});else audio.pause()};
+$('prev').onclick=()=>{if(items.length)load(index-1,true)};$('next').onclick=()=>{if(items.length)load(index+1,true)};
+audio.addEventListener('play',()=>{$('disc').classList.add('playing');$('deck').classList.add('playing');$('play').textContent='Ⅱ';$('state').textContent='SIGNAL TRANSMITTING'});
+audio.addEventListener('pause',()=>{$('disc').classList.remove('playing');$('deck').classList.remove('playing');$('play').textContent='▶';if(items.length)$('state').textContent='SIGNAL PAUSED'});
+audio.addEventListener('loadedmetadata',()=>{$('total').textContent=fmt(audio.duration)});
+audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.duration)){$('seek').value=audio.currentTime/audio.duration*1000;$('elapsed').textContent=fmt(audio.currentTime)}});
+$('seek').addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number($('seek').value)/1000*audio.duration});
+$('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value);$('volText').textContent=Math.round(audio.volume*100)+'%'});
+audio.volume=.75;audio.addEventListener('ended',()=>{if(items.length>1)load(index+1,true);else{$('state').textContent='TRANSMISSION COMPLETE'}});
+window.addEventListener('beforeunload',()=>urls.forEach(URL.revokeObjectURL));
+</script>
+</body>
+</html>
