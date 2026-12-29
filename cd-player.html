@@ -308,6 +308,13 @@ body.scene-7{--scene-rgb:166,94,69;--scene-accent:#e6ad83}
 .deck .play{border-color:color-mix(in srgb,var(--scene-accent) 70%,white)!important;box-shadow:0 0 0 5px rgba(var(--scene-rgb),.2),0 0 24px rgba(var(--scene-rgb),.38),0 6px 14px #0009!important}
 .tonearm{filter:drop-shadow(1px 3px 5px rgba(0,0,0,.5))}
 
+
+/* Seamless, borderless integration */
+.deck,.right{border:0!important;outline:0!important}
+.disc{border:0!important;box-shadow:0 0 34px rgba(var(--scene-rgb),.2),0 14px 34px rgba(0,0,0,.32)!important}
+.disc:after{border:0!important;box-shadow:none!important}
+.sleeve-art{border:0!important;outline:0!important}
+
 </style>
 </head>
 <body><main class="shell">
