@@ -194,8 +194,9 @@ window.onSpotifyIframeApiReady=(IFrameAPI)=>{
  });
 };
 $('play').onclick=()=>{
- if(!spotifyController){$('status').textContent='SPOTIFYを読み込み中…';return}
- spotifyController.togglePlay();
+ // Full-length playback is handed off to the Spotify app; the web Embed may only provide a preview.
+ $('status').textContent='SPOTIFY APPで再生';
+ window.location.href='https://open.spotify.com/playlist/1IqLfEp0XNxqFTjGdb4NR6';
 };
 $('prev').onclick=()=>{if(spotifyController)spotifyController.previousTrack()};
 $('next').onclick=()=>{if(spotifyController)spotifyController.nextTrack()};
