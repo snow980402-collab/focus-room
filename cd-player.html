@@ -185,6 +185,16 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
 .deck .play:active{transform:scale(.96)}
 @media(max-width:700px){.deck .play{width:70px;height:70px;flex-basis:70px;font-size:28px}}
 
+
+/* Tablet landscape: keep the complete transport controls visible */
+@media (min-width:701px) and (orientation:landscape) and (max-height:1100px){
+ .record-layout{margin:4px auto 8px;gap:clamp(8px,1.5vw,20px)}
+ .record-layout .disc-wrap{width:min(44vh,100%);max-width:100%}
+ .deck .controls{transform:translateY(-18px);margin:2px 0 2px}
+ .deck .track-title{margin:2px 0}
+ .deck .artist{margin-bottom:0}
+}
+
 </style>
 </head>
 <body><main class="shell">
