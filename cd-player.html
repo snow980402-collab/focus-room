@@ -401,25 +401,25 @@ function scheduleStep(){
  const tr=tracks[currentTrack],beat=60/tr.bpm,when=nextStepTime;
  const pos=step%16,bar=Math.floor(step/16);
  const chord=tr.chords[Math.floor(pos/4)%4];
- // Warm bass notes mark the beginning and middle of each bar.
- if(pos===0||pos===8) tone(midi(chord-24),when,1.25,'piano',.075);
- // A soft three-note harmony changes with the chord progression.
+ // Bass anchors the start of each four-beat bar.
+ if(pos===0||pos===8) tone(midi(chord-24),when,beat*2.8,'piano',.085);
+ // Chords are voiced as a gentle, sustained accompaniment.
  if(pos%4===0){
-  [chord,chord+7,chord+12].forEach((m,j)=>tone(midi(m),when,.82,'piano',[.034,.027,.03][j]));
+  [chord,chord+7,chord+12].forEach((m,j)=>tone(midi(m),when,beat*1.65,'piano',[.045,.032,.036][j]));
  }
- // A gently moving arpeggio fills the spaces between chord changes.
- if(pos%4===2){
+ // Broken-chord notes add motion between the main beats.
+ if(pos%2===1){
   const arp=[chord+12,chord+16,chord+19,chord+16];
-  tone(midi(arp[(Math.floor(pos/2)+bar)%arp.length]),when,.42,'piano',.045);
+  tone(midi(arp[(Math.floor(pos/2)+bar)%arp.length]),when,beat*.72,'piano',.032);
  }
- // A 16-step original melodic phrase, with rests and varied note lengths.
- const phrase=[0,1,2,3,4,3,2,1,0,2,4,5,4,3,2,1];
- if(![3,7,11,15].includes(pos)){
-  const idx=(phrase[pos]+bar*2)%tr.melody.length;
+ // A phrased melody: rests, held notes and varied accents instead of a scale-like loop.
+ const phrase=[0,null,1,2,3,null,2,1,0,null,2,4,5,null,4,2];
+ const lengths=[.72,0,.48,.72,1.05,0,.48,.85,.72,0,.48,.72,1.15,0,.55,1.0];
+ if(phrase[pos]!==null){
+  const idx=(phrase[pos]+(bar%2===1?1:0))%tr.melody.length;
   const note=tr.melody[idx]+(bar%2===1&&pos>=8?12:0);
-  const length=[.34,.29,.38,.3,.48,.32,.4,.3][pos%8];
-  const accent=(pos===0||pos===8)?.072:.058;
-  tone(midi(note),when,length,'bell',accent);
+  const accent=(pos===0||pos===4||pos===8||pos===12)?.082:.058;
+  tone(midi(note),when,beat*lengths[pos],'bell',accent);
  }
  nextStepTime+=beat/2;step++;
 }
