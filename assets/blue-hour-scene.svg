@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#f0f1f2"/><stop offset=".55" stop-color="#c6cbd2"/><stop offset="1" stop-color="#737f91"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#202938"/><stop offset=".5" stop-color="#080d18"/><stop offset="1" stop-color="#34445d"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3b83ff"/><stop offset="1" stop-color="#102b83"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#4c83ff" stop-opacity=".7"/><stop offset="1" stop-color="#2454bf" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#wall)"/>
+<ellipse cx="800" cy="500" rx="520" ry="420" fill="url(#glow)" filter="url(#soft)"/>
+<rect x="525" y="90" width="550" height="330" rx="8" fill="#10151f" stroke="#e7edf5" stroke-width="12"/>
+<rect x="550" y="115" width="500" height="280" fill="#080d18"/>
+<path d="M570 370 C650 220 710 310 760 130 M630 390 C720 210 800 280 850 110 M920 390 C850 240 1000 250 1020 120 M690 400 C740 300 900 340 980 140" fill="none" stroke="#a8b5c9" stroke-width="3" opacity=".5"/>
+<path d="M535 410 L535 480 600 500 600 410 M1065 410 L1065 500 1000 520 1000 410" fill="#2763d7" opacity=".8"/>
+<rect x="1020" y="300" width="160" height="170" rx="12" fill="#252d3a" stroke="#d8e0ec" stroke-width="8"/>
+<rect x="1040" y="320" width="120" height="105" fill="#050a13"/>
+<path d="M1050 390h100M1060 350h75" stroke="#3d7eff" stroke-width="4"/>
+<ellipse cx="800" cy="890" rx="470" ry="60" fill="#25334a" opacity=".25"/>
+<!-- original mysterious hooded figure -->
+<path d="M610 760 Q570 600 610 410 Q630 280 800 230 Q970 280 990 410 Q1030 600 990 760 L1110 850 Q1040 940 920 910 L680 910 Q560 940 490 850Z" fill="url(#coat)" stroke="#111827" stroke-width="12"/>
+<path d="M620 390 Q635 210 800 190 Q965 210 980 390 Q920 330 800 330 Q680 330 620 390Z" fill="#101827" stroke="#344b70" stroke-width="12"/>
+<path d="M670 375 Q800 305 930 375 L900 510 Q800 575 700 510Z" fill="#101521"/>
+<path d="M700 400 Q800 350 900 400 L875 460 Q800 495 725 460Z" fill="url(#blue)" opacity=".9"/>
+<path d="M735 425 Q800 400 865 425 L850 460 Q800 478 750 460Z" fill="#0a1020"/>
+<path d="M760 430 l22 5 -16 12z M840 430 l-22 5 16 12z" fill="#d9e7ff"/>
+<path d="M650 500 Q570 590 610 790 L710 850 755 620Z M950 500 Q1030 590 990 790 L890 850 845 620Z" fill="#151d2c" stroke="#394b6b" stroke-width="8"/>
+<path d="M745 510 L855 510 890 900 710 900Z" fill="#111a2b"/>
+<path d="M780 520h40v260h-40z" fill="url(#blue)" opacity=".85"/>
+<path d="M740 575h120M730 630h140M720 690h160" stroke="#426dcb" stroke-width="7" opacity=".7"/>
+<path d="M690 900l-30 55h100l30-55M810 900l30 55h100l-30-55" fill="#090e18" stroke="#4569b2" stroke-width="8"/>
+<!-- cables and floor objects -->
+<g fill="none" stroke="#222b39" stroke-width="5" opacity=".75"><path d="M200 180 Q330 500 250 720 T440 890 M1350 130 Q1260 430 1370 700 T1190 900 M450 80 Q380 420 500 650 M1170 70 Q1230 430 1100 650"/></g>
+<path d="M260 760l180-110 150 90-150 110z" fill="#293646" stroke="#111b2b" stroke-width="10"/>
+<path d="M280 755l160-80 110 65-160 85z" fill="#d4d9df" opacity=".8"/>
+<path d="M1120 770q100-80 220 0l-25 95q-100 50-190-5z" fill="#151d2a" stroke="#53617a" stroke-width="8"/>
+<path d="M1150 790h150M1140 815h160" stroke="#73839c" stroke-width="5"/>
+<g fill="#2865e8" opacity=".85"><path d="M500 520l-30 150 45-15 30-100z"/><path d="M1090 510l25 170-45-15-25-100z"/><path d="M300 850l-80 25 55 25 100-20z"/></g>
+</svg>
