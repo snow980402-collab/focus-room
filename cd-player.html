@@ -328,6 +328,7 @@ body.scene-7{--scene-rgb:166,94,69;--scene-accent:#e6ad83}
 </section>
 <aside class="panel right">
 <div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">Midnight in Kyoto</div><div class="now-artist" id="sideArtist">KISSA NOCTURNE SELECTION</div></div>
+<label class="upload">選択中の曲の音源を読み込む<input id="audioFile" type="file" accept="audio/*"><span>iPadの「ファイル」から音源を選択</span></label><p style="font:10px system-ui;color:var(--muted);line-height:1.7">曲を選んでから、その曲の音源ファイルを読み込んでください。読み込んだ音源はこのページを開いている間だけ利用できます。</p>
 <h2>レコード棚</h2>
 <div class="now-label" style="margin-bottom:10px">AFTER HOURS COLLECTION</div>
 <div class="tracklist" id="tracklist">
@@ -358,96 +359,88 @@ const tracks=[
  {title:'点描の唄',artist:'Mrs. GREEN APPLE feat. 井上苑子',sub:'透明感のある二重奏',bpm:66,chords:[55,59,62,67],melody:[74,null,79,81,83,null,81,79,74,null,72,74,79,77,null,74]},
  {title:'高嶺の花子さん',artist:'back number',sub:'少し弾んだ甘酸っぱい夜',bpm:100,chords:[57,60,64,69],melody:[76,null,81,83,84,83,null,79,76,null,74,76,81,79,null,76]}
 ];
-let currentTrack=0,localDiscPlaying=false,audioCtx=null,master=null,rainGain=null,rainSource=null,seqTimer=null,nextStepTime=0,step=0;
+let currentTrack=0,localDiscPlaying=false;
+const audio=new Audio();
+audio.preload='metadata';
+const audioFiles=Array(tracks.length).fill(null);
+const fileInput=$('audioFile');
+function setStatus(message){$('status').textContent=message}
+function updateTrackAvailability(){
+ document.querySelectorAll('.track').forEach((el,i)=>{
+  const mark=el.querySelector('.meta small');
+  if(mark) mark.textContent=audioFiles[i]?'音源読み込み済み · '+tracks[i].sub:'音源未設定 · '+tracks[i].sub;
+ });
+}
 function selectTrack(index){
+ const wasPlaying=localDiscPlaying;
  currentTrack=(index+tracks.length)%tracks.length;
+ audio.pause();
+ audio.currentTime=0;
  document.body.className='scene-'+currentTrack;
- $('disc').className='disc cover-'+currentTrack+(localDiscPlaying?' playing':'');
+ $('disc').className='disc cover-'+currentTrack+(wasPlaying&&audioFiles[currentTrack]?' playing':'');
  $('sleeve').className='sleeve-art cover-'+currentTrack;
  $('sleeveCaption').textContent=tracks[currentTrack].title;
  $('sleeveSub').textContent=tracks[currentTrack].sub;
  $('mainTitle').textContent=tracks[currentTrack].title;
  $('sideTitle').textContent=tracks[currentTrack].title;
- $('mainArtist').textContent=tracks[currentTrack].artist+' · PIANO / RAIN / MUSIC BOX';
+ $('mainArtist').textContent=tracks[currentTrack].artist;
  $('sideArtist').textContent=tracks[currentTrack].artist;
  document.querySelectorAll('.track').forEach((el,i)=>el.classList.toggle('active',i===currentTrack));
- if(localDiscPlaying) restartSequence();
-}
-function midi(m){return 440*Math.pow(2,(m-69)/12)}
-function tone(freq,when,dur,kind='piano',vol=.07){
- const partials=kind==='bell'?[{r:1,a:1},{r:2.76,a:.34},{r:5.4,a:.18}]:[{r:1,a:1},{r:2.01,a:.28},{r:3.99,a:.12}];
- partials.forEach(part=>{
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(freq*part.r,when);
-  gain.gain.setValueAtTime(.0001,when);
-  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*part.a),when+.025);
-  gain.gain.exponentialRampToValueAtTime(.0001,when+dur);
-  osc.connect(gain).connect(master);
-  osc.start(when);osc.stop(when+dur+.03);
- });
-}
-function ensureAudio(){
- if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();master=audioCtx.createGain();master.gain.value=Number($('volume').value||.75);master.connect(audioCtx.destination);
-  const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate),data=buffer.getChannelData(0);
-  let last=0;for(let i=0;i<data.length;i++){last=last*.985+(Math.random()*2-1)*.12;data[i]=last}
-  rainSource=audioCtx.createBufferSource();rainSource.buffer=buffer;rainSource.loop=true;
-  const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2400;
-  rainGain=audioCtx.createGain();rainGain.gain.value=.12;
-  rainSource.connect(filter).connect(rainGain).connect(master);rainSource.start();
+ fileInput.value='';
+ if(audioFiles[currentTrack]){
+  audio.src=audioFiles[currentTrack];
+  setStatus('AUDIO READY');
+  if(wasPlaying) audio.play().catch(()=>{localDiscPlaying=false;setPlayingUI(false);setStatus('再生ボタンをもう一度押してください')});
+ }else{
+  audio.removeAttribute('src');audio.load();
+  localDiscPlaying=false;setPlayingUI(false);
+  setStatus('音源を読み込んでください');
  }
- return audioCtx.resume();
+ updateTrackAvailability();
 }
-function scheduleStep(){
- const tr=tracks[currentTrack],beat=60/tr.bpm,when=nextStepTime;
- const pos=step%16,bar=Math.floor(step/16);
- const chord=tr.chords[Math.floor(pos/4)%4];
- // Bass supports the harmony without competing with the lead.
- if(pos===0||pos===8) tone(midi(chord-24),when,beat*2.7,'piano',.075);
- // Sustained chord tones establish the harmonic progression.
- if(pos%4===0){
-  [chord,chord+7,chord+12].forEach((m,j)=>tone(midi(m),when,beat*1.8,'piano',[.038,.027,.03][j]));
- }
- // Light broken chords fill the gaps.
- if(pos%2===1){
-  const arp=[chord+12,chord+16,chord+19,chord+16];
-  tone(midi(arp[(Math.floor(pos/2)+bar)%arp.length]),when,beat*.68,'piano',.025);
- }
- // Each track has its own composed 16-step melody. Null entries are rests.
- const note=tr.melody[pos];
- if(note!==null){
-  const lift=(bar%4===3 && pos>=12)?12:0;
-  const dur=(pos===4||pos===12)?beat*1.35:(pos%4===0?beat*.82:beat*.62);
-  const vol=(pos===0||pos===4||pos===8||pos===12)?.078:.057;
-  tone(midi(note+lift),when,dur,'bell',vol);
- }
- nextStepTime+=beat/2;step++;
+function setPlayingUI(playing){
+ $('disc').classList.toggle('playing',playing);
+ $('deck').classList.toggle('playing',playing);
+ $('play').textContent=playing?'Ⅱ':'▶';
 }
-async function startSequence(){
- await ensureAudio();
- if(seqTimer)clearInterval(seqTimer);
- step=0;nextStepTime=audioCtx.currentTime+.08;
- seqTimer=setInterval(()=>{if(!localDiscPlaying)return;while(nextStepTime<audioCtx.currentTime+.22)scheduleStep()},70);
-}
-function stopSequence(){if(seqTimer){clearInterval(seqTimer);seqTimer=null}}
-async function restartSequence(){stopSequence();await startSequence()}
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files&&fileInput.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('audio/')){setStatus('音声ファイルを選んでください');return}
+ if(audioFiles[currentTrack])URL.revokeObjectURL(audioFiles[currentTrack]);
+ audioFiles[currentTrack]=URL.createObjectURL(file);
+ audio.pause();audio.src=audioFiles[currentTrack];audio.currentTime=0;
+ $('mainArtist').textContent=tracks[currentTrack].artist+' · '+file.name;
+ setStatus('音源読み込み完了');
+ updateTrackAvailability();
+});
 $('play').onclick=async()=>{
- localDiscPlaying=!localDiscPlaying;
- $('disc').classList.toggle('playing',localDiscPlaying);
- $('deck').classList.toggle('playing',localDiscPlaying);
- $('play').textContent=localDiscPlaying?'Ⅱ':'▶';
- $('status').textContent=localDiscPlaying?'AUDIO STARTING…':'DISC STANDBY';
- if(localDiscPlaying){
-  try{
-   await startSequence();
-   const testTime=audioCtx.currentTime+.06;
-   tone(midi(76),testTime,.7,'bell',.16);
-   $('status').textContent='RAIN / PIANO / MUSIC BOX · '+audioCtx.state.toUpperCase();
-  }catch(err){
-   $('status').textContent='AUDIO ERROR: '+(err&&err.message?err.message:String(err));
-   console.error(err);
-  }
- }else stopSequence();
+ if(!audioFiles[currentTrack]){
+  setStatus('先に「選択中の曲の音源を読み込む」から音源を選んでください');
+  fileInput.click();
+  return;
+ }
+ if(audio.paused){
+  try{await audio.play();localDiscPlaying=true;setPlayingUI(true);setStatus('NOW PLAYING · '+tracks[currentTrack].title)}
+  catch(err){setStatus('再生できません。音声ファイルを選び直してください')}
+ }else{
+  audio.pause();localDiscPlaying=false;setPlayingUI(false);setStatus('PAUSED');
+ }
 };
+audio.addEventListener('ended',()=>{
+ localDiscPlaying=false;setPlayingUI(false);setStatus('TRACK ENDED');
+});
+audio.addEventListener('timeupdate',()=>{
+ if(Number.isFinite(audio.duration)&&audio.duration>0){
+  $('seek').style.display='block';$('current').style.display='inline';$('duration').style.display='inline';
+  $('seek').max=Math.floor(audio.duration);$('seek').value=Math.floor(audio.currentTime);
+  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  $('current').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration);
+ }
+});
+$('seek').addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number($('seek').value)});
+$('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value)});
+audio.volume=Number($('volume').value);
 $('prev').onclick=()=>selectTrack(currentTrack-1);
 $('next').onclick=()=>selectTrack(currentTrack+1);
 document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>selectTrack(Number(el.dataset.index))));
