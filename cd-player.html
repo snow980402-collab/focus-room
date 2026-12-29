@@ -444,8 +444,7 @@ audio.volume=Number($('volume').value);
 $('prev').onclick=()=>selectTrack(currentTrack-1);
 $('next').onclick=()=>selectTrack(currentTrack+1);
 document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>selectTrack(Number(el.dataset.index))));
-$('volume').addEventListener('input',()=>{if(master)master.gain.setTargetAtTime(Number($('volume').value),audioCtx.currentTime,.03)});
-$('seek').style.display='none';$('current').style.display='none';$('duration').style.display='none';
+
 selectTrack(0);
 </script></body></html>
 <style>
