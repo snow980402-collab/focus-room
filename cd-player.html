@@ -169,6 +169,20 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
  .tonearm{right:5%;top:15%;width:150px;height:160px}
 }
 
+
+/* Make the main playback control unmistakable */
+.deck .controls{gap:24px;padding:8px 22px;background:rgba(20,18,15,.72);border:1px solid #b99a68;border-radius:48px;box-shadow:0 5px 18px #0009}
+.deck .play{
+ width:76px;height:76px;flex:0 0 76px;border:3px solid #f2dfb8;
+ background:radial-gradient(circle at 32% 25%,#f7e7c4 0%,#d2ae73 55%,#8b6638 100%);
+ color:#17130e;font-size:30px;font-weight:700;line-height:1;
+ box-shadow:0 0 0 5px #c9a87533,0 0 22px #d6b77a66,0 6px 14px #000b,inset 0 2px 3px #fff9;
+ text-shadow:0 1px 0 #fff7;
+}
+.deck .play:focus-visible{outline:3px solid #fff0c9;outline-offset:5px}
+.deck .play:active{transform:scale(.96)}
+@media(max-width:700px){.deck .play{width:70px;height:70px;flex-basis:70px;font-size:28px}}
+
 </style>
 </head>
 <body><main class="shell">
