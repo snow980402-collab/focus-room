@@ -147,6 +147,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
 <div class="layout">
 <section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
 <div class="controls"><button class="control" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="control" id="next" aria-label="次の曲">▶|</button></div>
+<a href="https://open.spotify.com/playlist/1IqLfEp0XNxqFTjGdb4NR6" target="_blank" rel="noopener" style="display:inline-block;margin:4px 0 8px;color:var(--gold);font:11px system-ui;letter-spacing:.06em">♫ Spotifyアプリで音楽を聴く ↗</a>
 <div class="progress"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
 <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step=".01" value=".75"></div>
 </section>
@@ -193,10 +194,14 @@ window.onSpotifyIframeApiReady=(IFrameAPI)=>{
   paintSpotify();
  });
 };
+let localDiscPlaying=false;
 $('play').onclick=()=>{
- // Full-length playback is handed off to the Spotify app; the web Embed may only provide a preview.
- $('status').textContent='SPOTIFY APPで再生';
- window.location.href='https://open.spotify.com/playlist/1IqLfEp0XNxqFTjGdb4NR6';
+ // The disc animation is intentionally independent of Spotify playback.
+ localDiscPlaying=!localDiscPlaying;
+ $('disc').classList.toggle('playing',localDiscPlaying);
+ $('deck').classList.toggle('playing',localDiscPlaying);
+ $('play').textContent=localDiscPlaying?'Ⅱ':'▶';
+ $('status').textContent=localDiscPlaying?'DISC SPINNING':'DISC STANDBY';
 };
 $('prev').onclick=()=>{if(spotifyController)spotifyController.previousTrack()};
 $('next').onclick=()=>{if(spotifyController)spotifyController.nextTrack()};
