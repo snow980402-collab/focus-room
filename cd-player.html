@@ -273,6 +273,41 @@ body.scene-6{background:radial-gradient(ellipse at 75% 18%,#c2d48a77,transparent
 body.scene-7{background:radial-gradient(ellipse at 75% 20%,#f0a76b77,transparent 35%),radial-gradient(ellipse at 18% 78%,#a94e4e77,transparent 38%),linear-gradient(135deg,#291b1b,#80523d 52%,#211818)}
 
 
+
+/* Blend the player into each track's colour atmosphere */
+body.scene-0{--scene-rgb:116,139,112;--scene-accent:#d5a66a}
+body.scene-1{--scene-rgb:112,139,190;--scene-accent:#aebde8}
+body.scene-2{--scene-rgb:76,157,145;--scene-accent:#9ed9c7}
+body.scene-3{--scene-rgb:169,84,112;--scene-accent:#e7a0b4}
+body.scene-4{--scene-rgb:196,124,66;--scene-accent:#edc17c}
+body.scene-5{--scene-rgb:77,120,153;--scene-accent:#a9d3ed}
+body.scene-6{--scene-rgb:127,149,107;--scene-accent:#c6d69a}
+body.scene-7{--scene-rgb:166,94,69;--scene-accent:#e6ad83}
+.deck,.right{
+ background:linear-gradient(145deg,rgba(var(--scene-rgb),.19),rgba(15,18,22,.78))!important;
+ border-color:color-mix(in srgb,var(--scene-accent) 42%,transparent)!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+ backdrop-filter:blur(18px);
+}
+.disc-wrap{isolation:isolate}
+.disc-wrap:before{content:"";position:absolute;inset:-5%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(var(--scene-rgb),.42),transparent 70%);filter:blur(22px)}
+.disc{
+ border:5px solid rgba(var(--scene-rgb),.55)!important;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 0 34px rgba(var(--scene-rgb),.24),0 14px 34px rgba(0,0,0,.42)!important;
+}
+.disc:before{
+ background:radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.34),transparent 34%),radial-gradient(ellipse at 70% 85%,rgba(var(--scene-rgb),.26),transparent 52%),linear-gradient(125deg,transparent 35%,rgba(255,255,255,.15) 47%,transparent 57%)!important;
+ mix-blend-mode:screen;
+}
+.disc:after{
+ background:radial-gradient(circle,#17202a 0 31%,var(--scene-accent) 33% 48%,rgba(var(--scene-rgb),.9) 50% 62%,#26313a 64% 100%)!important;
+ border:2px solid rgba(255,255,255,.38)!important;
+ box-shadow:0 0 0 2px rgba(var(--scene-accent),.22)!important;
+}
+.sleeve-art{box-shadow:0 12px 28px rgba(0,0,0,.25),0 0 28px rgba(var(--scene-rgb),.15);border:1px solid rgba(255,255,255,.17)}
+.deck .play{border-color:color-mix(in srgb,var(--scene-accent) 70%,white)!important;box-shadow:0 0 0 5px rgba(var(--scene-rgb),.2),0 0 24px rgba(var(--scene-rgb),.38),0 6px 14px #0009!important}
+.tonearm{filter:drop-shadow(1px 3px 5px rgba(0,0,0,.5))}
+
 </style>
 </head>
 <body><main class="shell">
