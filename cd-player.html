@@ -321,14 +321,14 @@ body.scene-7{--scene-rgb:166,94,69;--scene-accent:#e6ad83}
 <header class="top"><div class="brand">KISSA NOCTURNE</div><div class="top-note">COFFEE · RAIN</div></header>
 <section class="hero"><div class="eyebrow">A QUIET CORNER, A SOFT MELODY</div><h1>雨音。</h1><div class="subtitle">雨の日の午後、時間を少しだけゆっくりに。</div><div class="rainline"></div><div class="subtitle rain">☂  静かな喫茶室へようこそ</div></section>
 <div class="layout">
-<section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="record-layout"><div class="sleeve-art cover-0" id="sleeve" aria-label="曲ごとに変わるレコードジャケット"><div class="sleeve-sun"></div><div class="sleeve-window"></div><div class="sleeve-rain"></div><div class="sleeve-caption" id="sleeveCaption">Midnight<br>in Kyoto</div><div class="sleeve-sub" id="sleeveSub">静かな夜に漂うピアノ</div></div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
+<section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="record-layout"><div class="sleeve-art cover-0" id="sleeve" aria-label="曲ごとに変わるレコードジャケット"><div class="sleeve-sun"></div><div class="sleeve-window"></div><div class="sleeve-rain"></div><div class="sleeve-caption" id="sleeveCaption">Midnight<br>in Kyoto</div><div class="sleeve-sub" id="sleeveSub">静かな夜に漂うピアノ</div></div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">オリジナルアレンジ</div>
 <div class="controls"><button class="control" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="control" id="next" aria-label="次の曲">▶|</button></div>
 <div class="progress"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
 <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step=".01" value=".75"></div>
 </section>
 <aside class="panel right">
 <div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">Midnight in Kyoto</div><div class="now-artist" id="sideArtist">KISSA NOCTURNE SELECTION</div></div>
-<label class="upload">選択中の曲の音源を読み込む<input id="audioFile" type="file" accept="audio/*"><span>iPadの「ファイル」から音源を選択</span></label><p style="font:10px system-ui;color:var(--muted);line-height:1.7">曲を選んでから、その曲の音源ファイルを読み込んでください。読み込んだ音源はこのページを開いている間だけ利用できます。</p>
+<p style="font:11px system-ui;color:var(--muted);line-height:1.8">ブラウザ内で生成するオリジナルメロディー。音源ファイルは使用しません。</p><p style="font:10px system-ui;color:var(--muted);line-height:1.7">曲を選んでから、その曲の音源ファイルを読み込んでください。読み込んだ音源はこのページを開いている間だけ利用できます。</p>
 <h2>レコード棚</h2>
 <div class="now-label" style="margin-bottom:10px">AFTER HOURS COLLECTION</div>
 <div class="tracklist" id="tracklist">
@@ -360,91 +360,112 @@ const tracks=[
  {title:'高嶺の花子さん',artist:'back number',sub:'少し弾んだ甘酸っぱい夜',bpm:100,chords:[57,60,64,69],melody:[76,null,81,83,84,83,null,79,76,null,74,76,81,79,null,76]}
 ];
 let currentTrack=0,localDiscPlaying=false;
-const audio=new Audio();
-audio.preload='metadata';
-const audioFiles=Array(tracks.length).fill(null);
+let audioCtx=null,master=null,clock=null,nextTime=0,step=0;
 const fileInput=$('audioFile');
 function setStatus(message){$('status').textContent=message}
 function updateTrackAvailability(){
  document.querySelectorAll('.track').forEach((el,i)=>{
   const mark=el.querySelector('.meta small');
-  if(mark) mark.textContent=audioFiles[i]?'音源読み込み済み · '+tracks[i].sub:'音源未設定 · '+tracks[i].sub;
+  if(mark) mark.textContent=tracks[i].sub+' · ORIGINAL MUSIC';
  });
 }
-function selectTrack(index){
- const wasPlaying=localDiscPlaying;
- currentTrack=(index+tracks.length)%tracks.length;
- audio.pause();
- audio.currentTime=0;
- document.body.className='scene-'+currentTrack;
- $('disc').className='disc cover-'+currentTrack+(wasPlaying&&audioFiles[currentTrack]?' playing':'');
- $('sleeve').className='sleeve-art cover-'+currentTrack;
- $('sleeveCaption').textContent=tracks[currentTrack].title;
- $('sleeveSub').textContent=tracks[currentTrack].sub;
- $('mainTitle').textContent=tracks[currentTrack].title;
- $('sideTitle').textContent=tracks[currentTrack].title;
- $('mainArtist').textContent=tracks[currentTrack].artist;
- $('sideArtist').textContent=tracks[currentTrack].artist;
- document.querySelectorAll('.track').forEach((el,i)=>el.classList.toggle('active',i===currentTrack));
- fileInput.value='';
- if(audioFiles[currentTrack]){
-  audio.src=audioFiles[currentTrack];
-  setStatus('AUDIO READY');
-  if(wasPlaying) audio.play().catch(()=>{localDiscPlaying=false;setPlayingUI(false);setStatus('再生ボタンをもう一度押してください')});
- }else{
-  audio.removeAttribute('src');audio.load();
-  localDiscPlaying=false;setPlayingUI(false);
-  setStatus('音源を読み込んでください');
- }
- updateTrackAvailability();
+function ensureAudio(){
+ if(audioCtx)return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)throw new Error('このブラウザはWeb Audioに対応していません');
+ audioCtx=new AC();
+ master=audioCtx.createGain();
+ master.gain.value=Number($('volume').value)*.72;
+ master.connect(audioCtx.destination);
 }
+function hz(midi){return 440*Math.pow(2,(midi-69)/12)}
+function voice(note,when,duration,kind='melody',level=.12){
+ if(note==null)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ const isPad=kind==='pad',isBass=kind==='bass';
+ osc.type=isPad?'sine':isBass?'triangle':'triangle';
+ osc.frequency.setValueAtTime(hz(note),when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(isPad?1500:isBass?420:2600,when);filter.Q.value=.35;
+ const peak=level*(isPad?.42:isBass?.8:1);
+ const attack=isPad?.22:.025,release=isPad?.35:.16;
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),when+attack);
+ gain.gain.setValueAtTime(Math.max(.0002,peak),Math.max(when+attack,when+duration-release));
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(master);
+ osc.start(when);osc.stop(when+duration+.03);
+}
+function scheduleStep(){
+ const tr=tracks[currentTrack],beat=60/tr.bpm,unit=beat/2,t=nextTime;
+ const note=tr.melody[step];
+ if(note!=null){
+  voice(note,t,unit*1.8,'melody',.13);
+  if(step%4===0)voice(note-12,t,unit*1.45,'melody',.035);
+ }
+ const chordRoot=tr.chords[Math.floor(step/4)%4];
+ if(step%4===0){
+  voice(chordRoot,t,beat*1.85,'pad',.075);
+  voice(chordRoot+7,t,beat*1.8,'pad',.045);
+  voice(chordRoot+12,t,beat*1.8,'pad',.035);
+  voice(chordRoot-12,t,beat*1.6,'bass',.09);
+ }else if(step%2===0){
+  const arp=[0,7,12,7][Math.floor(step/2)%4];
+  voice(chordRoot+arp+12,t,unit*1.25,'pad',.035);
+ }
+ step=(step+1)%16;
+ nextTime+=unit;
+}
+function startClock(){
+ const beat=60/tracks[currentTrack].bpm;
+ nextTime=audioCtx.currentTime+.08;
+ clock=setInterval(()=>{
+  while(nextTime<audioCtx.currentTime+.16)scheduleStep();
+ },25);
+}
+function stopClock(){if(clock){clearInterval(clock);clock=null}}
 function setPlayingUI(playing){
  $('disc').classList.toggle('playing',playing);
  $('deck').classList.toggle('playing',playing);
  $('play').textContent=playing?'Ⅱ':'▶';
 }
-fileInput.addEventListener('change',()=>{
- const file=fileInput.files&&fileInput.files[0];
- if(!file)return;
- if(!file.type.startsWith('audio/')){setStatus('音声ファイルを選んでください');return}
- if(audioFiles[currentTrack])URL.revokeObjectURL(audioFiles[currentTrack]);
- audioFiles[currentTrack]=URL.createObjectURL(file);
- audio.pause();audio.src=audioFiles[currentTrack];audio.currentTime=0;
- $('mainArtist').textContent=tracks[currentTrack].artist+' · '+file.name;
- setStatus('音源読み込み完了');
+async function selectTrack(index){
+ const wasPlaying=localDiscPlaying;
+ currentTrack=(index+tracks.length)%tracks.length;
+ stopClock();step=0;
+ document.body.className='scene-'+currentTrack;
+ $('disc').className='disc cover-'+currentTrack;
+ $('sleeve').className='sleeve-art cover-'+currentTrack;
+ $('sleeveCaption').textContent=tracks[currentTrack].title;
+ $('sleeveSub').textContent=tracks[currentTrack].sub;
+ $('mainTitle').textContent=tracks[currentTrack].title;
+ $('sideTitle').textContent=tracks[currentTrack].title;
+ $('mainArtist').textContent=tracks[currentTrack].artist+' · ORIGINAL ARRANGEMENT';
+ $('sideArtist').textContent=tracks[currentTrack].artist;
+ document.querySelectorAll('.track').forEach((el,i)=>el.classList.toggle('active',i===currentTrack));
+ $('current').textContent='LIVE';$('duration').textContent='∞';$('seek').value=0;
  updateTrackAvailability();
-});
+ if(wasPlaying){
+  try{ensureAudio();await audioCtx.resume();startClock();setPlayingUI(true);setStatus('NOW PLAYING · '+tracks[currentTrack].title)}
+  catch(err){localDiscPlaying=false;setPlayingUI(false);setStatus('音声を開始できませんでした')}
+ }else{setPlayingUI(false);setStatus('ORIGINAL MUSIC · READY')}
+}
 $('play').onclick=async()=>{
- if(!audioFiles[currentTrack]){
-  setStatus('先に「選択中の曲の音源を読み込む」から音源を選んでください');
-  fileInput.click();
-  return;
- }
- if(audio.paused){
-  try{await audio.play();localDiscPlaying=true;setPlayingUI(true);setStatus('NOW PLAYING · '+tracks[currentTrack].title)}
-  catch(err){setStatus('再生できません。音声ファイルを選び直してください')}
- }else{
-  audio.pause();localDiscPlaying=false;setPlayingUI(false);setStatus('PAUSED');
- }
+ try{
+  ensureAudio();
+  if(audioCtx.state==='suspended')await audioCtx.resume();
+  if(!localDiscPlaying){
+   localDiscPlaying=true;startClock();setPlayingUI(true);
+   setStatus('NOW PLAYING · '+tracks[currentTrack].title);
+  }else{
+   localDiscPlaying=false;stopClock();setPlayingUI(false);setStatus('PAUSED');
+  }
+ }catch(err){setStatus('音声を開始できませんでした')}
 };
-audio.addEventListener('ended',()=>{
- localDiscPlaying=false;setPlayingUI(false);setStatus('TRACK ENDED');
-});
-audio.addEventListener('timeupdate',()=>{
- if(Number.isFinite(audio.duration)&&audio.duration>0){
-  $('seek').style.display='block';$('current').style.display='inline';$('duration').style.display='inline';
-  $('seek').max=Math.floor(audio.duration);$('seek').value=Math.floor(audio.currentTime);
-  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-  $('current').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration);
- }
-});
-$('seek').addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number($('seek').value)});
-$('volume').addEventListener('input',()=>{audio.volume=Number($('volume').value)});
-audio.volume=Number($('volume').value);
 $('prev').onclick=()=>selectTrack(currentTrack-1);
 $('next').onclick=()=>selectTrack(currentTrack+1);
 document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>selectTrack(Number(el.dataset.index))));
-
+$('volume').addEventListener('input',()=>{if(master)master.gain.setTargetAtTime(Number($('volume').value)*.72,audioCtx.currentTime,.04)});
+updateTrackAvailability();
 selectTrack(0);
 </script></body></html>
 <style>
