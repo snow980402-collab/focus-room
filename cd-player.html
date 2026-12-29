@@ -375,14 +375,16 @@ function selectTrack(index){
 }
 function midi(m){return 440*Math.pow(2,(m-69)/12)}
 function tone(freq,when,dur,kind='piano',vol=.07){
- const o=audioCtx.createOscillator(),g=audioCtx.createGain();
- o.type='sine';o.frequency.setValueAtTime(freq,when);
- const partials=kind==='bell'?[1,2.76,5.4]:[1,2.01,3.99];
- const mix=audioCtx.createGain();mix.gain.value=1/partials.length;
- partials.forEach((p,i)=>{const osc=audioCtx.createOscillator(),pg=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq*p,when);pg.gain.value=(i===0?1:(kind==='bell'?.34:.22))*vol;osc.connect(pg).connect(mix);osc.start(when);osc.stop(when+dur+.08)});
- mix.connect(g);g.connect(master);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.018);g.gain.exponentialRampToValueAtTime(.0001,when+dur);
- // The carrier oscillator keeps a short envelope tail stable on mobile audio engines.
- o.connect(g);o.start(when);o.stop(when+dur+.1);
+ const partials=kind==='bell'?[{r:1,a:1},{r:2.76,a:.34},{r:5.4,a:.18}]:[{r:1,a:1},{r:2.01,a:.28},{r:3.99,a:.12}];
+ partials.forEach(part=>{
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq*part.r,when);
+  gain.gain.setValueAtTime(.0001,when);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*part.a),when+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+dur);
+  osc.connect(gain).connect(master);
+  osc.start(when);osc.stop(when+dur+.03);
+ });
 }
 function ensureAudio(){
  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();master=audioCtx.createGain();master.gain.value=Number($('volume').value||.75);master.connect(audioCtx.destination);
