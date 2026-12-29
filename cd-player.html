@@ -331,57 +331,117 @@ body.scene-7{--scene-rgb:166,94,69;--scene-accent:#e6ad83}
 <h2>レコード棚</h2>
 <div class="now-label" style="margin-bottom:10px">AFTER HOURS COLLECTION</div>
 <div class="tracklist" id="tracklist">
-<button class="track active" data-index="0"><span class="num">01</span><span class="meta"><strong>Midnight in Kyoto</strong><small>静かな夜に漂うピアノ</small></span><span>♪</span></button>
-<button class="track" data-index="1"><span class="num">02</span><span class="meta"><strong>Blue Hour Waltz</strong><small>薄明の街角、淡いワルツ</small></span><span>♪</span></button>
-<button class="track" data-index="2"><span class="num">03</span><span class="meta"><strong>Rain on the Window</strong><small>雨粒とサックスの余韻</small></span><span>♪</span></button>
-<button class="track" data-index="3"><span class="num">04</span><span class="meta"><strong>Velvet Streets</strong><small>深夜の路地に溶けるベース</small></span><span>♪</span></button>
-<button class="track" data-index="4"><span class="num">05</span><span class="meta"><strong>Afterglow in Amber</strong><small>琥珀色の灯りとスロージャズ</small></span><span>♪</span></button>
-<button class="track" data-index="5"><span class="num">06</span><span class="meta"><strong>Last Train Home</strong><small>終電の窓辺で聴くメロディ</small></span><span>♪</span></button>
-<button class="track" data-index="6"><span class="num">07</span><span class="meta"><strong>Nocturne for Two</strong><small>二人分の静けさを奏でる夜</small></span><span>♪</span></button>
-<button class="track" data-index="7"><span class="num">08</span><span class="meta"><strong>Coffee at 2AM</strong><small>冷めないコーヒー、長い夜</small></span><span>♪</span></button>
+<button class="track active" data-index="0"><span class="num">01</span><span class="meta"><strong>きらり</strong><small>軽やかな光が差し込む午後</small></span><span>♪</span></button>
+<button class="track" data-index="1"><span class="num">02</span><span class="meta"><strong>幸せ</strong><small>やさしく包み込む雨の夜</small></span><span>♪</span></button>
+<button class="track" data-index="2"><span class="num">03</span><span class="meta"><strong>だから僕は音楽を辞めた</strong><small>少し切ないピアノの余韻</small></span><span>♪</span></button>
+<button class="track" data-index="3"><span class="num">04</span><span class="meta"><strong>ただ君に晴れ</strong><small>雨上がりの青い空</small></span><span>♪</span></button>
+<button class="track" data-index="4"><span class="num">05</span><span class="meta"><strong>打上花火</strong><small>夜空に広がる淡い光</small></span><span>♪</span></button>
+<button class="track" data-index="5"><span class="num">06</span><span class="meta"><strong>あいつら全員同窓会</strong><small>弾むリズムと不思議な夜</small></span><span>♪</span></button>
+<button class="track" data-index="6"><span class="num">07</span><span class="meta"><strong>瞬き</strong><small>静かに寄り添うあたたかさ</small></span><span>♪</span></button>
+<button class="track" data-index="7"><span class="num">08</span><span class="meta"><strong>奏</strong><small>懐かしさを帯びた旋律</small></span><span>♪</span></button>
+<button class="track" data-index="8"><span class="num">09</span><span class="meta"><strong>点描の唄</strong><small>透明感のある二重奏</small></span><span>♪</span></button>
+<button class="track" data-index="9"><span class="num">10</span><span class="meta"><strong>高嶺の花子さん</strong><small>少し弾んだ甘酸っぱい夜</small></span><span>♪</span></button>
 </div>
 </aside></div><footer class="foot">KISSA NOCTURNE — LET THE RAIN PLAY</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const tracks=[
- ['Midnight in Kyoto','静かな夜に漂うピアノ'],
- ['Blue Hour Waltz','薄明の街角、淡いワルツ'],
- ['Rain on the Window','雨粒とサックスの余韻'],
- ['Velvet Streets','深夜の路地に溶けるベース'],
- ['Afterglow in Amber','琥珀色の灯りとスロージャズ'],
- ['Last Train Home','終電の窓辺で聴くメロディ'],
- ['Nocturne for Two','二人分の静けさを奏でる夜'],
- ['Coffee at 2AM','冷めないコーヒー、長い夜']
+ {title:'きらり',artist:'藤井風',sub:'軽やかな光が差し込む午後',bpm:96,chords:[57,61,64,69],melody:[69,73,76,81,78,76,73,71]},
+ {title:'幸せ',artist:'back number',sub:'やさしく包み込む雨の夜',bpm:70,chords:[53,57,60,64],melody:[65,69,72,76,74,72,69,67]},
+ {title:'だから僕は音楽を辞めた',artist:'ヨルシカ',sub:'少し切ないピアノの余韻',bpm:76,chords:[55,59,62,67],melody:[67,71,74,79,77,74,71,69]},
+ {title:'ただ君に晴れ',artist:'ヨルシカ',sub:'雨上がりの青い空',bpm:88,chords:[60,64,67,71],melody:[72,76,79,83,81,79,76,74]},
+ {title:'打上花火',artist:'DAOKO × 米津玄師',sub:'夜空に広がる淡い光',bpm:72,chords:[50,53,57,62],melody:[62,65,69,74,77,74,72,69]},
+ {title:'あいつら全員同窓会',artist:'ずっと真夜中でいいのに。',sub:'弾むリズムと不思議な夜',bpm:104,chords:[58,62,65,69],melody:[70,74,77,81,79,77,74,72]},
+ {title:'瞬き',artist:'back number',sub:'静かに寄り添うあたたかさ',bpm:68,chords:[48,52,55,60],melody:[60,64,67,72,71,67,64,62]},
+ {title:'奏',artist:'スキマスイッチ',sub:'懐かしさを帯びた旋律',bpm:72,chords:[52,55,59,64],melody:[64,67,71,76,74,71,69,67]},
+ {title:'点描の唄',artist:'Mrs. GREEN APPLE feat. 井上苑子',sub:'透明感のある二重奏',bpm:66,chords:[55,59,62,67],melody:[67,71,74,79,81,79,76,74]},
+ {title:'高嶺の花子さん',artist:'back number',sub:'少し弾んだ甘酸っぱい夜',bpm:100,chords:[57,60,64,69],melody:[69,72,76,81,79,76,74,72]}
 ];
-let currentTrack=0, localDiscPlaying=false;
+let currentTrack=0,localDiscPlaying=false,audioCtx=null,master=null,rainGain=null,rainSource=null,seqTimer=null,nextStepTime=0,step=0;
 function selectTrack(index){
  currentTrack=(index+tracks.length)%tracks.length;
  document.body.className='scene-'+currentTrack;
  $('disc').className='disc cover-'+currentTrack+(localDiscPlaying?' playing':'');
- const sleeve=$('sleeve');
- sleeve.className='sleeve-art cover-'+currentTrack;
- $('sleeveCaption').innerHTML=tracks[currentTrack][0].replace(/ /g,'<br>');
- $('sleeveSub').textContent=tracks[currentTrack][1];
- $('mainTitle').textContent=tracks[currentTrack][0];
- $('sideTitle').textContent=tracks[currentTrack][0];
- $('mainArtist').textContent=tracks[currentTrack][1];
- $('sideArtist').textContent='KISSA NOCTURNE SELECTION';
+ $('sleeve').className='sleeve-art cover-'+currentTrack;
+ $('sleeveCaption').textContent=tracks[currentTrack].title;
+ $('sleeveSub').textContent=tracks[currentTrack].sub;
+ $('mainTitle').textContent=tracks[currentTrack].title;
+ $('sideTitle').textContent=tracks[currentTrack].title;
+ $('mainArtist').textContent=tracks[currentTrack].artist+' · PIANO / RAIN / MUSIC BOX';
+ $('sideArtist').textContent=tracks[currentTrack].artist;
  document.querySelectorAll('.track').forEach((el,i)=>el.classList.toggle('active',i===currentTrack));
+ if(localDiscPlaying) restartSequence();
 }
-$('play').onclick=()=>{
+function midi(m){return 440*Math.pow(2,(m-69)/12)}
+function tone(freq,when,dur,kind='piano',vol=.07){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.setValueAtTime(freq,when);
+ const partials=kind==='bell'?[1,2.76,5.4]:[1,2.01,3.99];
+ const mix=audioCtx.createGain();mix.gain.value=1/partials.length;
+ partials.forEach((p,i)=>{const osc=audioCtx.createOscillator(),pg=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq*p,when);pg.gain.value=(i===0?1:(kind==='bell'?.34:.22))*vol;osc.connect(pg).connect(mix);osc.start(when);osc.stop(when+dur+.08)});
+ mix.connect(g);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.018);g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+ // The carrier oscillator keeps a short envelope tail stable on mobile audio engines.
+ o.connect(g);o.start(when);o.stop(when+dur+.1);
+}
+function ensureAudio(){
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();master=audioCtx.createGain();master.gain.value=Number($('volume').value||.75);master.connect(audioCtx.destination);
+  const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate),data=buffer.getChannelData(0);
+  let last=0;for(let i=0;i<data.length;i++){last=last*.985+(Math.random()*2-1)*.12;data[i]=last}
+  rainSource=audioCtx.createBufferSource();rainSource.buffer=buffer;rainSource.loop=true;
+  const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2400;
+  rainGain=audioCtx.createGain();rainGain.gain.value=.12;
+  rainSource.connect(filter).connect(rainGain).connect(master);rainSource.start();
+ }
+ return audioCtx.resume();
+}
+function scheduleStep(){
+ const tr=tracks[currentTrack],beat=60/tr.bpm,when=nextStepTime;
+ const pos=step%16;
+ if(pos%4===0){
+  const chordIndex=Math.floor(pos/4);
+  const root=tr.chords[(chordIndex)%4];
+  [root-12,root+12,root+16,root+19].forEach((m,j)=>tone(midi(m),when,1.15,'piano',j===0?.035:.045));
+ }
+ if(pos%2===0){
+  const m=tr.melody[(Math.floor(pos/2)+Math.floor(step/16)*2)%tr.melody.length];
+  tone(midi(m),when,.95,'bell',.042);
+ }
+ nextStepTime+=beat/2;step++;
+}
+async function startSequence(){
+ await ensureAudio();
+ if(seqTimer)clearInterval(seqTimer);
+ step=0;nextStepTime=audioCtx.currentTime+.08;
+ seqTimer=setInterval(()=>{if(!localDiscPlaying)return;while(nextStepTime<audioCtx.currentTime+.22)scheduleStep()},70);
+}
+function stopSequence(){if(seqTimer){clearInterval(seqTimer);seqTimer=null}}
+async function restartSequence(){stopSequence();await startSequence()}
+$('play').onclick=async()=>{
  localDiscPlaying=!localDiscPlaying;
  $('disc').classList.toggle('playing',localDiscPlaying);
  $('deck').classList.toggle('playing',localDiscPlaying);
  $('play').textContent=localDiscPlaying?'Ⅱ':'▶';
- $('status').textContent=localDiscPlaying?'DISC SPINNING':'DISC STANDBY';
+ $('status').textContent=localDiscPlaying?'RAIN / PIANO / MUSIC BOX':'DISC STANDBY';
+ if(localDiscPlaying)await startSequence();else stopSequence();
 };
 $('prev').onclick=()=>selectTrack(currentTrack-1);
 $('next').onclick=()=>selectTrack(currentTrack+1);
 document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>selectTrack(Number(el.dataset.index))));
-$('seek').style.display='none';
-$('current').style.display='none';
-$('duration').style.display='none';
-$('volume').parentElement.style.display='none';
+$('volume').addEventListener('input',()=>{if(master)master.gain.setTargetAtTime(Number($('volume').value),audioCtx.currentTime,.03)});
+$('seek').style.display='none';$('current').style.display='none';$('duration').style.display='none';
 selectTrack(0);
 </script></body></html>
+<style>
+/* Ten original record identities */
+.sleeve-art.cover-8{background:radial-gradient(ellipse at 75% 20%,#e8d4a4 0 8%,transparent 32%),linear-gradient(140deg,#273d36,#78917d 48%,#d0b68a)}
+.sleeve-art.cover-9{background:radial-gradient(circle at 72% 22%,#f3c5a1 0 9%,transparent 31%),linear-gradient(140deg,#3d2834,#a75f69 52%,#e0b77d)}
+.disc.cover-8{background:repeating-radial-gradient(circle,#e9e6c5 0 2px,#728b69 3px 4px,#c5d5a1 5px 7px),#81976c}
+.disc.cover-9{background:repeating-radial-gradient(circle,#f8d9b7 0 2px,#a65f68 3px 4px,#e9a77d 5px 7px),#b66f69}
+body.scene-8{background:radial-gradient(ellipse at 75% 18%,#c8d99b88,transparent 36%),linear-gradient(135deg,#1b302c,#617d65 52%,#202b25)}
+body.scene-9{background:radial-gradient(ellipse at 75% 18%,#e8a77c88,transparent 36%),linear-gradient(135deg,#33212b,#89505b 52%,#261b20)}
+body.scene-8{--scene-rgb:129,151,108;--scene-accent:#d7d9a2}
+body.scene-9{--scene-rgb:182,111,105;--scene-accent:#f0c39a}
+.tracklist{max-height:48vh;overflow-y:auto;scrollbar-color:#9b8056 transparent}
+@media(max-width:700px){.tracklist{max-height:42vh}}
+</style>
