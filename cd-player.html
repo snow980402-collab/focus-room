@@ -177,67 +177,59 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:12px 20px 1
 <div class="layout">
 <section class="panel deck" id="deck"><div class="deck-label">01 / ANALOG DISC PLAYER</div><div class="record-layout"><div class="sleeve-art" aria-label="雨の日の喫茶店を描いたレコードジャケット"><div class="sleeve-sun"></div><div class="sleeve-window"></div><div class="sleeve-rain"></div><div class="sleeve-caption">KISSA<br><span>NOCTURNE</span></div><div class="sleeve-sub">雨の日の午後</div></div><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-title">KISSA<br><small>NOCTURNE</small></div></div></div></div><div class="tonearm" aria-hidden="true"><span class="arm-base"></span><span class="arm-stick"></span><span class="arm-head"></span></div><div class="status" id="status">DISC STANDBY</div><div class="track-title" id="mainTitle">雨の日の音楽</div><div class="artist" id="mainArtist">お手持ちの音源を読み込んでください</div>
 <div class="controls"><button class="control" id="prev" aria-label="前の曲">|◀</button><button class="play" id="play" aria-label="再生">▶</button><button class="control" id="next" aria-label="次の曲">▶|</button></div>
-<a href="https://open.spotify.com/playlist/1IqLfEp0XNxqFTjGdb4NR6" target="_blank" rel="noopener" style="display:inline-block;margin:4px 0 8px;color:var(--gold);font:11px system-ui;letter-spacing:.06em">♫ Spotifyアプリで音楽を聴く ↗</a>
 <div class="progress"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
 <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step=".01" value=".75"></div>
 </section>
-<aside class="panel right"><div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">雨の日の音楽</div><div class="now-artist" id="sideArtist">YOUR PRIVATE LISTENING ROOM</div></div>
-<h2>レコード棚</h2><div class="now-label" style="margin-bottom:10px">SPOTIFY PLAYLIST</div>
-<div id="spotifyEmbed" style="width:100%;min-height:352px;border-radius:12px;overflow:hidden;background:#171512"></div>
-<p class="muted" style="font:11px system-ui;color:var(--muted);line-height:1.6;margin-top:12px">Spotifyのプレイヤーから曲を選んで再生できます。ログインや再生可否はSpotify側の設定に従います。</p>
-<a href="https://open.spotify.com/playlist/1IqLfEp0XNxqFTjGdb4NR6" target="_blank" rel="noopener" style="color:var(--gold);font:11px system-ui">Spotifyアプリでプレイリストを開く ↗</a>
+<aside class="panel right">
+<div class="now"><div class="now-label">NOW PLAYING</div><div class="now-title" id="sideTitle">Midnight in Kyoto</div><div class="now-artist" id="sideArtist">KISSA NOCTURNE SELECTION</div></div>
+<h2>レコード棚</h2>
+<div class="now-label" style="margin-bottom:10px">AFTER HOURS COLLECTION</div>
+<div class="tracklist" id="tracklist">
+<button class="track active" data-index="0"><span class="num">01</span><span class="meta"><strong>Midnight in Kyoto</strong><small>静かな夜に漂うピアノ</small></span><span>♪</span></button>
+<button class="track" data-index="1"><span class="num">02</span><span class="meta"><strong>Blue Hour Waltz</strong><small>薄明の街角、淡いワルツ</small></span><span>♪</span></button>
+<button class="track" data-index="2"><span class="num">03</span><span class="meta"><strong>Rain on the Window</strong><small>雨粒とサックスの余韻</small></span><span>♪</span></button>
+<button class="track" data-index="3"><span class="num">04</span><span class="meta"><strong>Velvet Streets</strong><small>深夜の路地に溶けるベース</small></span><span>♪</span></button>
+<button class="track" data-index="4"><span class="num">05</span><span class="meta"><strong>Afterglow in Amber</strong><small>琥珀色の灯りとスロージャズ</small></span><span>♪</span></button>
+<button class="track" data-index="5"><span class="num">06</span><span class="meta"><strong>Last Train Home</strong><small>終電の窓辺で聴くメロディ</small></span><span>♪</span></button>
+<button class="track" data-index="6"><span class="num">07</span><span class="meta"><strong>Nocturne for Two</strong><small>二人分の静けさを奏でる夜</small></span><span>♪</span></button>
+<button class="track" data-index="7"><span class="num">08</span><span class="meta"><strong>Coffee at 2AM</strong><small>冷めないコーヒー、長い夜</small></span><span>♪</span></button>
+</div>
 </aside></div><footer class="foot">KISSA NOCTURNE — LET THE RAIN PLAY</footer>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let spotifyController=null, spotifyReady=false, spotifyPaused=true, spotifyTrack=null, spotifyDuration=0;
-function paintSpotify(){
- $('disc').classList.toggle('playing',!spotifyPaused);
-  $('deck')?.classList.toggle('playing',!spotifyPaused);
- $('play').textContent=spotifyPaused?'▶':'Ⅱ';
- $('status').textContent=spotifyReady?(spotifyPaused?'SPOTIFY READY':'NOW SPINNING'):'CONNECTING TO SPOTIFY';
- if(spotifyTrack){
-  $('mainTitle').textContent=spotifyTrack.name||'Spotify';
-  $('sideTitle').textContent=spotifyTrack.name||'Spotify';
-  $('mainArtist').textContent=(spotifyTrack.artists||[]).map(a=>a.name).join(' · ')||'SPOTIFY PLAYLIST';
-  $('sideArtist').textContent='KISSA NOCTURNE · SPOTIFY';
- }
+const tracks=[
+ ['Midnight in Kyoto','静かな夜に漂うピアノ'],
+ ['Blue Hour Waltz','薄明の街角、淡いワルツ'],
+ ['Rain on the Window','雨粒とサックスの余韻'],
+ ['Velvet Streets','深夜の路地に溶けるベース'],
+ ['Afterglow in Amber','琥珀色の灯りとスロージャズ'],
+ ['Last Train Home','終電の窓辺で聴くメロディ'],
+ ['Nocturne for Two','二人分の静けさを奏でる夜'],
+ ['Coffee at 2AM','冷めないコーヒー、長い夜']
+];
+let currentTrack=0, localDiscPlaying=false;
+function selectTrack(index){
+ currentTrack=(index+tracks.length)%tracks.length;
+ $('mainTitle').textContent=tracks[currentTrack][0];
+ $('sideTitle').textContent=tracks[currentTrack][0];
+ $('mainArtist').textContent=tracks[currentTrack][1];
+ $('sideArtist').textContent='KISSA NOCTURNE SELECTION';
+ document.querySelectorAll('.track').forEach((el,i)=>el.classList.toggle('active',i===currentTrack));
 }
-window.onSpotifyIframeApiReady=(IFrameAPI)=>{
- const element=$('spotifyEmbed');
- IFrameAPI.createController(element,{uri:'spotify:playlist:1IqLfEp0XNxqFTjGdb4NR6',width:'100%',height:352},(controller)=>{
-  spotifyController=controller;spotifyReady=true;
-  const spotifyFrame=element.querySelector('iframe');
-  if(spotifyFrame){
-   spotifyFrame.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-   spotifyFrame.setAttribute('allowfullscreen','');
-  }
-  controller.addListener('playback_update',(event)=>{
-   const d=event.data||{};
-   spotifyPaused=!!d.isPaused;
-   const track=d.track_window&&d.track_window.current_track;
-   if(track)spotifyTrack=track;
-   if(Number.isFinite(d.duration))spotifyDuration=d.duration;
-   paintSpotify();
-  });
-  paintSpotify();
- });
-};
-let localDiscPlaying=false;
 $('play').onclick=()=>{
- // The disc animation is intentionally independent of Spotify playback.
  localDiscPlaying=!localDiscPlaying;
  $('disc').classList.toggle('playing',localDiscPlaying);
  $('deck').classList.toggle('playing',localDiscPlaying);
  $('play').textContent=localDiscPlaying?'Ⅱ':'▶';
  $('status').textContent=localDiscPlaying?'DISC SPINNING':'DISC STANDBY';
 };
-$('prev').onclick=()=>{if(spotifyController)spotifyController.previousTrack()};
-$('next').onclick=()=>{if(spotifyController)spotifyController.nextTrack()};
+$('prev').onclick=()=>selectTrack(currentTrack-1);
+$('next').onclick=()=>selectTrack(currentTrack+1);
+document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>selectTrack(Number(el.dataset.index))));
 $('seek').style.display='none';
-$('current').textContent='SPOTIFY';
-$('duration').textContent='PLAYER';
+$('current').style.display='none';
+$('duration').style.display='none';
 $('volume').parentElement.style.display='none';
-paintSpotify();
+selectTrack(0);
 </script></body></html>
